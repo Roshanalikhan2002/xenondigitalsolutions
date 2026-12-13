@@ -1,7 +1,10 @@
+import { HeroLoopVideo } from "@/components/visuals/HeroLoopVideo";
+
 export function HeroBackdrop() {
   return (
     <div className="hero-stage pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="hero-drift absolute -inset-[8%] grid grid-cols-2 gap-4 opacity-[0.28] sm:grid-cols-3 sm:opacity-40 lg:gap-5 lg:opacity-[0.58]">
+      <HeroLoopVideo />
+      <div className="hero-drift absolute -inset-[8%] grid grid-cols-2 gap-4 opacity-[0.28] sm:grid-cols-3 sm:opacity-40 lg:hidden">
         <Board title="Platform build" caption="Software">
           <div className="space-y-2">
             <div className="h-2 w-3/5 rounded bg-white/35" />
@@ -66,9 +69,9 @@ export function HeroBackdrop() {
           </div>
         </Board>
       </div>
-      <div className="absolute inset-0 bg-navy/60 lg:bg-navy/35" />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy from-[8%] via-navy/92 to-navy/50" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/55" />
+      <div className="absolute inset-0 bg-navy/60 lg:bg-navy/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy from-[8%] via-navy/92 to-navy/50 lg:from-navy/95 lg:via-navy/55 lg:to-navy/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/55 lg:from-navy/75 lg:to-navy/40" />
     </div>
   );
 }

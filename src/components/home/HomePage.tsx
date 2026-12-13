@@ -65,9 +65,9 @@ const strip = [
 export function HomePage() {
   return (
     <>
-      <section className="relative min-h-[34rem] overflow-hidden bg-navy text-white sm:min-h-[38rem] lg:min-h-[42rem]">
+      <section className="relative min-h-[34rem] overflow-hidden bg-navy text-white sm:min-h-[38rem] lg:min-h-[calc(100svh-var(--header-h))]">
         <HeroBackdrop />
-        <Container className="relative z-10 flex min-h-[34rem] items-center py-16 sm:min-h-[38rem] lg:min-h-[42rem] lg:py-20">
+        <Container className="relative z-10 flex min-h-[34rem] items-center py-16 sm:min-h-[38rem] lg:min-h-[calc(100svh-var(--header-h))] lg:py-20">
           <div className="relative max-w-2xl">
             <div className="pointer-events-none absolute -inset-x-4 -inset-y-8 -z-10 bg-gradient-to-r from-navy via-navy/85 to-transparent sm:-inset-x-8" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Xenon Digital Solutions</p>

@@ -79,5 +79,10 @@ body {
   .hero-drift {
     animation: none;
     transform: none;
+    display: grid !important;
+  }
+
+  .hero-loop-video {
+    display: none !important;
   }
 }
