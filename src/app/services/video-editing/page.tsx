@@ -3,8 +3,8 @@ import { videoService } from "@/lib/services";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Video Editing",
-  description: "Brand films, product videos, social cuts, and motion graphics edited for clear business communication.",
+  title: "AI Animation Video Editing",
+  description: "AI animation, motion graphics, brand films, and product videos edited for clear business communication.",
   path: "/services/video-editing",
 });
 

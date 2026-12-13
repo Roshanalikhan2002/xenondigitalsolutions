@@ -5,7 +5,7 @@ export function ProjectCover({ project, className }: { project: Project; classNa
   return (
     <div
       className={cn("relative aspect-[16/10] overflow-hidden", className)}
-      style={{ background: `linear-gradient(145deg, #0C1424 0%, ${project.accent} 140%)` }}
+      style={{ background: `linear-gradient(145deg, #0A0A0A 0%, ${project.accent} 140%)` }}
       aria-hidden
     >
       <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 0, transparent 28%)" }} />

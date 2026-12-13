@@ -50,9 +50,9 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/92 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-black/20 bg-accent">
       <Container className="flex h-[var(--header-h)] items-center justify-between gap-4">
-        <Logo />
+        <Logo invert />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {nav.map((item) =>
             "mega" in item && item.mega ? (
@@ -66,8 +66,8 @@ export function Header() {
                 <button
                   type="button"
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-navy/80 transition-colors hover:text-navy",
-                    (pathname.startsWith("/services") || mega) && "text-navy",
+                    "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:text-white",
+                    (pathname.startsWith("/services") || mega) && "text-white",
                   )}
                   aria-expanded={mega}
                   aria-controls={megaId}
@@ -112,8 +112,8 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium text-navy/80 transition-colors hover:text-navy",
-                  pathname === item.href && "text-navy",
+                  "rounded-md px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:text-white",
+                  pathname === item.href && "text-white",
                 )}
               >
                 {item.label}
@@ -122,13 +122,13 @@ export function Header() {
           )}
         </nav>
         <div className="flex items-center gap-2">
-          <Button href="/contact" className="hidden min-[380px]:inline-flex h-10 px-3 text-xs sm:h-11 sm:px-5 sm:text-sm">
+          <Button href="/contact" variant="invert" className="hidden min-[380px]:inline-flex h-10 px-3 text-xs sm:h-11 sm:px-5 sm:text-sm">
             <span className="sm:hidden">Consult</span>
             <span className="hidden sm:inline">Book a Consultation</span>
           </Button>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/35 text-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -139,26 +139,26 @@ export function Header() {
         </div>
       </Container>
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-white lg:hidden">
+        <div id="mobile-nav" className="border-t border-black/15 bg-accent lg:hidden">
           <Container className="flex max-h-[calc(100dvh-var(--header-h))] flex-col gap-1 overflow-y-auto py-4">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-md px-2 py-3 text-base font-medium text-navy"
+                className="rounded-md px-2 py-3 text-base font-medium text-white"
               >
                 {item.label}
               </Link>
             ))}
-            <p className="mt-2 px-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">
+            <p className="mt-2 px-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/70">
               Services
             </p>
             {serviceNav.map((service) => (
-              <Link key={service.href} href={service.href} className="rounded-md px-2 py-2.5 text-sm text-navy/80">
+              <Link key={service.href} href={service.href} className="rounded-md px-2 py-2.5 text-sm text-white/85">
                 {service.title}
               </Link>
             ))}
-            <Button href="/contact" className="mt-3 w-full">
+            <Button href="/contact" variant="invert" className="mt-3 w-full">
               Book a Consultation
             </Button>
           </Container>

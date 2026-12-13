@@ -19,7 +19,7 @@ export function CtaBanner({
           <h2 className="display text-3xl text-white sm:text-4xl">{title}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/70">{description}</p>
           <div className="mt-8 flex justify-center">
-            <Button href={href} variant="invert" size="lg">
+            <Button href={href} variant="primary" size="lg">
               {cta}
             </Button>
           </div>

@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "SEO",
       "Digital marketing",
       "Graphic design",
-      "Video editing",
+      "AI animation video editing",
     ],
   };
 

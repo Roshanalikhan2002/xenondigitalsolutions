@@ -4,7 +4,7 @@ export function HeroBackdrop() {
   return (
     <div className="hero-stage pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       <HeroLoopVideo />
-      <div className="hero-drift absolute -inset-[8%] grid grid-cols-2 gap-4 opacity-[0.28] sm:grid-cols-3 sm:opacity-40 lg:hidden">
+      <div className="hero-drift absolute -inset-[8%] hidden grid-cols-2 gap-4 opacity-[0.28] sm:grid-cols-3 sm:opacity-40">
         <Board title="Platform build" caption="Software">
           <div className="space-y-2">
             <div className="h-2 w-3/5 rounded bg-white/35" />
@@ -69,9 +69,9 @@ export function HeroBackdrop() {
           </div>
         </Board>
       </div>
-      <div className="absolute inset-0 bg-navy/60 lg:bg-navy/20" />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy from-[8%] via-navy/92 to-navy/50 lg:from-navy/95 lg:via-navy/55 lg:to-navy/10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/55 lg:from-navy/75 lg:to-navy/40" />
+      <div className="absolute inset-0 bg-navy/40 lg:bg-navy/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/90 from-[8%] via-navy/55 to-navy/30 lg:from-navy/95 lg:via-navy/55 lg:to-navy/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/50 lg:from-navy/75 lg:to-navy/40" />
     </div>
   );
 }
@@ -86,7 +86,7 @@ function Board({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-[#132033]/90 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
+    <div className="rounded-xl border border-white/10 bg-black/80 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
       <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan">{caption}</p>
       <p className="mt-1 text-sm font-medium text-white">{title}</p>
       <div className="mt-3">{children}</div>

@@ -4,7 +4,7 @@ export const site = {
   tagline: "Technology That Moves Your Business Forward.",
   altTagline: "Intelligent Technology. Measurable Growth.",
   description:
-    "Xenon Digital Solutions is a technology and digital growth partner helping businesses build software, grow through SEO and digital marketing, and present their brand with graphic design and video.",
+    "Xenon Digital Solutions is a technology and digital growth partner helping businesses build software, grow through SEO and digital marketing, and present their brand with graphic design and AI animation video editing.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://xenondigitalsolutions.com",
   locale: "en_US",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
@@ -33,7 +33,7 @@ export const serviceNav = [
   {
     href: "/services/custom-software",
     title: "Custom Software",
-    description: "CRM, ERP, SaaS products, APIs, and internal platforms.",
+    description: "CRM, ERP, SaaS, machine learning, RAG chatbots, and full software-house delivery.",
   },
   {
     href: "/services/web-ecommerce",
@@ -43,7 +43,7 @@ export const serviceNav = [
   {
     href: "/services/seo-marketing",
     title: "SEO & Digital Marketing",
-    description: "Technical SEO, content, paid media, and local visibility.",
+    description: "Technical SEO, content, performance marketing, Meta Ads, and local visibility.",
   },
   {
     href: "/services/graphic-design",
@@ -52,8 +52,8 @@ export const serviceNav = [
   },
   {
     href: "/services/video-editing",
-    title: "Video Editing",
-    description: "Brand films, product videos, and social motion with a clear story.",
+    title: "AI Animation Video Editing",
+    description: "AI animation, motion graphics, and edited video with a clear story.",
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export const serviceInterests = [
   "Web & Ecommerce Development",
   "SEO & Digital Marketing",
   "Graphic Design",
-  "Video Editing",
+  "AI Animation Video Editing",
   "Multiple services / not sure yet",
 ] as const;
 

@@ -40,7 +40,7 @@ export const softwareService: ServiceContent = {
   eyebrow: "Custom Software",
   title: "Software designed around your operations—not a generic template.",
   description:
-    "We build CRMs, ERPs, SaaS products, dashboards, and APIs for companies whose workflows do not fit off-the-shelf software well enough.",
+    "We build CRMs, ERPs, SaaS products, machine learning systems, RAG chatbots, dashboards, and APIs—as a complete software house, from discovery through launch.",
   problemTitle: "The business problem",
   problem:
     "Spreadsheets, disconnected SaaS tools, and one-size-fits-all CRMs create duplicate data and workarounds. The cost is not only license fees—it is lost time and unclear ownership.",
@@ -55,14 +55,18 @@ export const softwareService: ServiceContent = {
     { title: "Backend and API development", body: "Stable interfaces for web, mobile, and partner systems." },
     { title: "Database systems", body: "Schema design, migrations, and data integrity for growing datasets." },
     { title: "Third-party integrations", body: "Connections to payments, email, storage, and industry tools." },
+    { title: "Machine learning", body: "Models for prediction, classification, and recommendations, trained and checked against your data." },
+    { title: "RAG chatbots", body: "Retrieval-augmented chatbots that answer from approved documents and hand off when the answer is uncertain." },
+    { title: "Software house delivery", body: "End-to-end product work: discovery, design, engineering, testing, launch, and handover as one engagement." },
   ],
   useCases: [
     "A sales process that no packaged CRM represents accurately",
     "An internal tool staff currently run in spreadsheets",
     "A product idea that needs a maintainable MVP, not a prototype dump",
     "Multiple systems that need a single source of truth",
+    "A product that needs machine learning or a document-grounded chatbot inside the software",
   ],
-  stack: ["TypeScript", "React", "Next.js", "Node.js", "Python", "PostgreSQL", "REST / GraphQL", "Cloud hosting"],
+  stack: ["TypeScript", "React", "Next.js", "Node.js", "Python", "Machine learning", "Vector search", "PostgreSQL", "REST / GraphQL", "Cloud hosting"],
   faqs: [
     { question: "Build vs. buy?", answer: "If a proven product covers 90% of the need, we say so. Custom software is for workflows that create advantage or reduce operational drag." },
     { question: "Who owns the code?", answer: "Client ownership is defined in the statement of work. We build for handover, not lock-in." },
@@ -109,7 +113,7 @@ export const marketingService: ServiceContent = {
   eyebrow: "SEO & Digital Marketing",
   title: "Search and campaigns that support a real sales process.",
   description:
-    "Technical SEO, local presence, content strategy, Google Ads, and social programs planned around how customers look for firms like yours.",
+    "Technical SEO, local presence, content strategy, Google Ads, performance marketing, Meta Ads, and social programs planned around how customers look for firms like yours.",
   problemTitle: "The business problem",
   problem:
     "Traffic without qualified inquiries is expensive. Rankings without a site that converts are wasted. Paid media without tracking is guesswork.",
@@ -123,6 +127,8 @@ export const marketingService: ServiceContent = {
     { title: "Keyword research", body: "Demand mapping that informs the sitemap—not a spreadsheet that sits unused." },
     { title: "Content strategy", body: "Service and resource pages written for buyers and maintainable by your team." },
     { title: "Google Ads", body: "Search and performance campaigns with clear conversion actions." },
+    { title: "Performance marketing", body: "Paid programs measured on leads and sales, with tracking in place before spend scales." },
+    { title: "Meta Ads", body: "Facebook and Instagram campaigns for demand, retargeting, and offers that can be measured." },
     { title: "Social media marketing", body: "Channel plans that support brand and pipeline, not empty posting calendars." },
   ],
   useCases: [
@@ -131,7 +137,7 @@ export const marketingService: ServiceContent = {
     "Paid spend without trustworthy conversion tracking",
     "A new site that needs an indexation and content plan",
   ],
-  stack: ["Search Console", "Analytics", "Google Ads", "On-page systems", "Schema.org", "Content CMS"],
+  stack: ["Search Console", "Analytics", "Google Ads", "Meta Ads", "On-page systems", "Schema.org", "Content CMS"],
   faqs: [
     { question: "Can you guarantee first-page rankings?", answer: "No. Search results are competitive and change. We work on the factors we can control: site quality, content, and technical health." },
     { question: "How soon will we see results?", answer: "Technical fixes can surface quickly. Content and authority take longer. Timelines are discussed after an audit—not as a slogan." },
@@ -175,34 +181,34 @@ export const graphicService: ServiceContent = {
 };
 
 export const videoService: ServiceContent = {
-  eyebrow: "Video Editing",
-  title: "Edited video with a job: explain, persuade, and stay on-brand.",
+  eyebrow: "AI Animation Video Editing",
+  title: "AI animation and edited video that explain the offer and stay on-brand.",
   description:
-    "We edit brand films, product explainers, and social cuts that support software launches, SEO content, and paid campaigns—without empty effects.",
+    "We produce AI animation, motion graphics, and edited video for software launches, SEO content, and paid campaigns—without empty effects.",
   problemTitle: "The business problem",
   problem:
-    "Uncut footage and template motion rarely help a buyer understand the offer. The result is content that looks busy and still says very little.",
+    "Uncut footage and generic motion rarely help a buyer understand the offer. The result is content that looks busy and still says very little.",
   solutionTitle: "Our solution",
   solution:
-    "Xenon treats video as structured communication: story, pacing, type, and sound. Editing is planned against the channel and the next action you want the viewer to take.",
+    "Xenon treats AI animation and video editing as structured communication: story, pacing, type, and sound. Motion is planned against the channel and the next action you want the viewer to take.",
   capabilities: [
-    { title: "Brand films", body: "Short company stories for the website, events, and paid media." },
+    { title: "AI animation", body: "Generated and directed animation for explainers, ads, and product stories." },
+    { title: "Motion graphics", body: "Titles, diagrams, and on-brand motion that support the message." },
     { title: "Product videos", body: "Explainers that show how software or a service actually works." },
     { title: "Social cuts", body: "Vertical and square versions planned from the same master, not leftover crops." },
-    { title: "Motion graphics", body: "Titles, lower-thirds, and diagrammatic motion that stay on-brand." },
-    { title: "YouTube editing", body: "Longer-form cuts with chapters, pacing, and on-screen support." },
-    { title: "Launch content", body: "Coordinated video for a product, site, or campaign launch." },
+    { title: "Brand films", body: "Short company stories for the website, events, and paid media." },
+    { title: "Launch content", body: "Coordinated animation and video for a product, site, or campaign launch." },
   ],
   useCases: [
-    "A software launch that needs a clear explainer",
-    "A brand site with a still hero that should carry motion",
+    "A software launch that needs a clear animated explainer",
+    "A brand site that should carry motion, not a still hero only",
     "Paid campaigns that need watchable creative, not slide decks",
-    "A library of raw footage that has never been structured",
+    "A library of raw footage that still needs structure and animation",
   ],
-  stack: ["Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Motion graphics", "Captioning"],
+  stack: ["AI animation tools", "Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Captioning"],
   faqs: [
-    { question: "Do you shoot as well as edit?", answer: "Editing is the core offer. Production or direction can be scoped when the project needs it." },
-    { question: "Can you work from our existing footage?", answer: "Yes. Discovery includes a review of what is usable and what still needs to be captured." },
+    { question: "Do you shoot as well as edit?", answer: "AI animation and editing are the core offer. Production or direction can be scoped when the project needs it." },
+    { question: "Can you work from our existing footage?", answer: "Yes. Discovery includes a review of what is usable, what can be animated, and what still needs to be captured." },
     { question: "Will you add heavy effects?", answer: "Only when they serve the story. We prefer clarity, pacing, and type over decoration." },
   ],
   relatedSlug: "video-editing",

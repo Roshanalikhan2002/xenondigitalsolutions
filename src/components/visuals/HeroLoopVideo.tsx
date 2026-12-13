@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 
 const PLAYBACK_RATE = 0.65;
-const SRC = "/hero/xenon-hero-loop.mp4";
+const DESKTOP_SRC = "/hero/xenon-hero-loop.mp4";
+const MOBILE_SRC = "/hero/xenon-hero-loop-mobile.mp4";
 
 export function HeroLoopVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -22,8 +23,7 @@ export function HeroLoopVideo() {
     };
 
     const sync = () => {
-      const shouldPlay = desktop.matches && !motion.matches;
-      if (!shouldPlay) {
+      if (motion.matches) {
         video.pause();
         if (video.getAttribute("src")) {
           video.removeAttribute("src");
@@ -32,8 +32,9 @@ export function HeroLoopVideo() {
         return;
       }
 
-      if (video.getAttribute("src") !== SRC) {
-        video.src = SRC;
+      const next = desktop.matches ? DESKTOP_SRC : MOBILE_SRC;
+      if (video.getAttribute("src") !== next) {
+        video.src = next;
       }
       applyRate();
       const pending = video.play();
@@ -57,7 +58,7 @@ export function HeroLoopVideo() {
   return (
     <video
       ref={ref}
-      className="hero-loop-video absolute inset-0 hidden h-full w-full object-cover lg:block"
+      className="hero-loop-video absolute inset-0 h-full w-full object-cover"
       muted
       loop
       playsInline

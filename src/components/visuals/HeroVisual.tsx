@@ -3,7 +3,7 @@ export function HeroVisual() {
     <div className="relative mx-auto w-full max-w-xl" aria-hidden>
       <div className="absolute -left-6 top-8 hidden h-28 w-28 rounded-full bg-cyan/20 blur-2xl sm:block" />
       <div className="absolute -right-4 bottom-10 hidden h-32 w-32 rounded-full bg-accent/25 blur-2xl sm:block" />
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101A2C] shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -28,14 +28,14 @@ export function HeroVisual() {
             <div className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">System map</p>
               <svg viewBox="0 0 280 130" className="mt-3 h-auto w-full">
-                <line x1="40" y1="65" x2="140" y2="30" stroke="rgba(26,167,194,0.5)" strokeWidth="1.2" />
-                <line x1="40" y1="65" x2="140" y2="100" stroke="rgba(31,111,235,0.5)" strokeWidth="1.2" />
-                <line x1="140" y1="30" x2="240" y2="65" stroke="rgba(31,111,235,0.5)" strokeWidth="1.2" />
-                <line x1="140" y1="100" x2="240" y2="65" stroke="rgba(26,167,194,0.45)" strokeWidth="1.2" />
-                <circle cx="40" cy="65" r="14" fill="#1F6FEB" />
-                <circle cx="140" cy="30" r="12" fill="#1AA7C2" />
-                <circle cx="140" cy="100" r="12" fill="#2A3D5C" stroke="rgba(255,255,255,0.2)" />
-                <circle cx="240" cy="65" r="14" fill="#1859C4" />
+                <line x1="40" y1="65" x2="140" y2="30" stroke="rgba(196,66,12,0.75)" strokeWidth="1.2" />
+                <line x1="40" y1="65" x2="140" y2="100" stroke="rgba(196,66,12,0.75)" strokeWidth="1.2" />
+                <line x1="140" y1="30" x2="240" y2="65" stroke="rgba(196,66,12,0.75)" strokeWidth="1.2" />
+                <line x1="140" y1="100" x2="240" y2="65" stroke="rgba(196,66,12,0.75)" strokeWidth="1.2" />
+                <circle cx="40" cy="65" r="14" fill="#C4420C" />
+                <circle cx="140" cy="30" r="12" fill="#C4420C" />
+                <circle cx="140" cy="100" r="12" fill="#2A2A2A" stroke="rgba(255,255,255,0.2)" />
+                <circle cx="240" cy="65" r="14" fill="#C4420C" />
                 <text x="40" y="68" textAnchor="middle" fill="white" fontSize="8">
                   CRM
                 </text>

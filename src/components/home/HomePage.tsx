@@ -11,18 +11,18 @@ import { projects } from "@/lib/projects";
 
 const serviceCards = [
   {
+    href: "/services/custom-software",
+    icon: Code2,
+    title: "Custom Software Development",
+    description: "Purpose-built platforms, machine learning, and RAG chatbots—delivered as a complete software house.",
+    items: ["Custom CRM & ERP", "SaaS Development", "Web Applications", "API Development", "Machine Learning", "RAG Chatbots", "Software House Delivery", "Business Management Systems"],
+  },
+  {
     href: "/services/ai-automation",
     icon: Bot,
     title: "AI & Business Automation",
     description: "Practical automation that reduces manual work across support, sales, and operations.",
     items: ["AI Agents", "AI Chatbots", "Voice Agents", "RAG Applications", "Workflow Automation", "CRM Automation"],
-  },
-  {
-    href: "/services/custom-software",
-    icon: Code2,
-    title: "Custom Software Development",
-    description: "Purpose-built platforms that match how your teams actually work.",
-    items: ["Custom CRM & ERP", "SaaS Development", "Web Applications", "API Development", "Database Architecture", "Business Management Systems"],
   },
   {
     href: "/services/web-ecommerce",
@@ -36,7 +36,7 @@ const serviceCards = [
     icon: LineChart,
     title: "Digital Marketing & SEO",
     description: "Search, content, and paid programs that support pipeline—not vanity metrics.",
-    items: ["Technical SEO", "Local SEO", "On-page SEO", "Content Strategy", "Google Ads", "Social Media Marketing"],
+    items: ["Technical SEO", "Local SEO", "On-page SEO", "Content Strategy", "Google Ads", "Performance Marketing", "Meta Ads", "Social Media Marketing"],
   },
   {
     href: "/services/graphic-design",
@@ -48,18 +48,18 @@ const serviceCards = [
   {
     href: "/services/video-editing",
     icon: Clapperboard,
-    title: "Video Editing",
-    description: "Edited video that explains the offer, supports campaigns, and holds attention without gimmicks.",
-    items: ["Brand Films", "Product Videos", "Social Cuts", "Motion Graphics", "YouTube Editing", "Launch Content"],
+    title: "AI Animation Video Editing",
+    description: "AI animation and edited video that explain the offer, support campaigns, and hold attention without gimmicks.",
+    items: ["AI Animation", "Motion Graphics", "Product Videos", "Social Cuts", "Brand Films", "Launch Content"],
   },
 ];
 
 const strip = [
-  { label: "Software Solutions", href: "/services/custom-software" },
-  { label: "Digital Marketing", href: "/services/seo-marketing" },
-  { label: "SEO", href: "/services/seo-marketing" },
-  { label: "Graphic Design", href: "/services/graphic-design" },
-  { label: "Video Editing", href: "/services/video-editing" },
+  { label: "AI Software", href: "/services/custom-software" },
+  { label: "Machine Learning", href: "/services/custom-software" },
+  { label: "RAG Chatbots", href: "/services/custom-software" },
+  { label: "AI Agents", href: "/services/ai-automation" },
+  { label: "Software House", href: "/services/custom-software" },
 ];
 
 export function HomePage() {
@@ -72,18 +72,18 @@ export function HomePage() {
             <div className="pointer-events-none absolute -inset-x-4 -inset-y-8 -z-10 bg-gradient-to-r from-navy via-navy/85 to-transparent sm:-inset-x-8" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Xenon Digital Solutions</p>
             <h1 className="display mt-4 text-4xl text-white sm:text-5xl lg:text-[3.35rem]">
-              Technology That Moves Your Business Forward.
+              AI and ML Software That Moves Your Business Forward.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
-              Software solutions, SEO, and digital marketing—supported by graphic design and video editing that make
-              the brand clear on every screen.
+              A software house for AI agents, machine learning, RAG chatbots, and the custom systems your team actually
+              uses.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact" variant="invert" size="lg">
+              <Button href="/contact" variant="primary" size="lg">
                 Let&apos;s Talk About Your Project
               </Button>
-              <Button href="/services" variant="ghost" size="lg">
-                Explore Our Services
+              <Button href="/services/custom-software" variant="ghost" size="lg">
+                Explore Software Development
               </Button>
             </div>
           </div>
@@ -94,7 +94,7 @@ export function HomePage() {
         <Container className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-5">
           {strip.map((item) => (
             <Link
-              key={item.href}
+              key={item.label}
               href={item.href}
               className="bg-white px-4 py-5 text-center text-sm font-medium text-navy transition-colors hover:bg-paper"
             >
@@ -109,12 +109,12 @@ export function HomePage() {
           <div className="lg:col-span-6">
             <SectionHeading
               eyebrow="Introduction"
-              title="Your Digital Growth Partner."
-              description="Xenon combines software engineering, SEO, digital marketing, graphic design, and video so the product, the search presence, and the brand story stay aligned."
+              title="Software built around AI, ML, and chatbots."
+              description="Xenon is a software house. We design and build AI software, machine learning systems, and RAG chatbots around how your business actually works."
             />
             <p className="mt-6 max-w-xl text-[1.05rem] leading-7 text-muted">
-              We work with leadership teams who need systems staff will use, campaigns that support pipeline, and
-              creative that looks like the same company on the website, in ads, and on video.
+              The work starts with the workflow, the data, and the decision a person still needs to make. Then we
+              engineer the software, test it, and hand it over.
             </p>
             <Button href="/about" variant="secondary" className="mt-8">
               About Xenon
@@ -122,10 +122,10 @@ export function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
             {[
-              ["Technology", "Custom platforms, APIs, and architecture matched to your operations."],
-              ["Automation", "AI agents and workflows that remove repetitive work with human oversight."],
-              ["Engineering", "Reliable software delivery with testing, documentation, and handover."],
-              ["Creative", "Graphic design and video editing that keep the brand consistent across channels."],
+              ["AI software", "Agents, assistants, and product features built into the systems your team uses."],
+              ["Machine learning", "Models for prediction, classification, and recommendations, checked against your data."],
+              ["RAG chatbots", "Chatbots that answer from approved documents and hand off when the answer is uncertain."],
+              ["Software house", "Discovery, design, engineering, testing, launch, and handover as one engagement."],
             ].map(([title, copy]) => (
               <div key={title} className="rounded-xl border border-line bg-white p-5 shadow-card">
                 <h3 className="text-base font-semibold text-navy">{title}</h3>
@@ -140,8 +140,8 @@ export function HomePage() {
         <Container>
           <SectionHeading
             eyebrow="Services"
-            title="Capabilities built for operating businesses."
-            description="Software, search, marketing, and creative—planned as one system. Each engagement starts with the problem, then the work."
+            title="Software first. AI, ML, and chatbots at the center."
+            description="Custom software, machine learning, and chatbots lead the work. Marketing, design, and video support the product when the engagement needs them."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {serviceCards.map((card) => {

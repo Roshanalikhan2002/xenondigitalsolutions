@@ -31,7 +31,7 @@ export const projects: Project[] = [
     outcome:
       "This is an internal demonstration of how Xenon would structure an AI support program. It is not a live client engagement and does not include real performance metrics.",
     status: "concept",
-    accent: "#1F6FEB",
+    accent: "#C4420C",
   },
   {
     slug: "northline-crm",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     outcome:
       "Demonstration concept only. It shows Xenon’s approach to practical CRM design rather than a named client deployment.",
     status: "concept",
-    accent: "#1AA7C2",
+    accent: "#C4420C",
   },
   {
     slug: "atlas-commerce",
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     outcome:
       "Internal demo of storefront UX and information architecture. No live sales data is associated with this concept.",
     status: "concept",
-    accent: "#C45A1A",
+    accent: "#C4420C",
   },
   {
     slug: "rivulet-ops",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     outcome:
       "A labeled concept project illustrating Xenon’s workflow design method. Not a production client system.",
     status: "concept",
-    accent: "#3D6B4F",
+    accent: "#C4420C",
   },
   {
     slug: "harbor-presence",
@@ -107,7 +107,7 @@ export const projects: Project[] = [
     outcome:
       "Demonstration of Xenon’s content architecture and local SEO page design. Not affiliated with a real healthcare provider.",
     status: "concept",
-    accent: "#4F5D8A",
+    accent: "#C4420C",
   },
 ];
 
