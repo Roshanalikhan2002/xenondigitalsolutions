@@ -97,21 +97,22 @@ export const projects: Project[] = [
     accent: "#F97023",
   },
   {
-    slug: "harbor-presence",
-    title: "Harbor Practice Site",
-    industry: "Healthcare",
-    services: ["Business Websites", "Technical SEO", "Local SEO"],
-    serviceSlugs: ["web-ecommerce", "seo-marketing"],
+    slug: "seo-digital-marketing",
+    image: "/work/seo-marketing.jpg",
+    title: "SEO & Digital Marketing",
+    industry: "Ecommerce & Retail",
+    services: ["Local SEO", "Content Strategy", "Performance Marketing"],
+    serviceSlugs: ["seo-marketing", "web-ecommerce"],
     summary:
-      "A concept website for a multi-location professional practice, built around service pages, location pages, and clear next steps.",
+      "SEO and digital marketing that help customers find you: local search, social media, paid ads, and email, tracked together in one clear report.",
     challenge:
-      "Service businesses often have a brochure homepage that does not explain offerings, locations, or how to inquire.",
+      "Many businesses are hard to find in search and cannot tell which marketing channel is actually bringing visitors.",
     approach:
-      "We structured the site around search intent and patient or client questions, then designed a calm visual system that supports trust without medical claims.",
+      "We start with what customers search for, fix the site and local listings, then plan content and ads around those searches.",
     solution:
-      "The concept includes service clusters, location templates, FAQ modules, and a consultation form with accessible, readable layouts.",
+      "The concept shows local SEO, social and search ads, email follow-up, and a report that breaks down visitors by source.",
     outcome:
-      "Demonstration of Xenon’s content architecture and local SEO page design. Not affiliated with a real healthcare provider.",
+      "This is an example of how Xenon would structure an SEO and marketing program. The business and figures shown are illustrative, not client results.",
     status: "concept",
     accent: "#F97023",
   },
