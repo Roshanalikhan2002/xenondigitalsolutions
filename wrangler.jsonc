@@ -2,6 +2,8 @@
   "name": "xenondigitalsolutions",
   "compatibility_date": "2026-12-01",
   "main": "worker/index.js",
+  // Builds ./out before every deploy, so no build command is needed in the dashboard.
+  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
