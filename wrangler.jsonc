@@ -1,0 +1,13 @@
+{
+  "name": "xenondigitalsolutions",
+  "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Keeps variables added in the Cloudflare dashboard (CONTACT_WEBHOOK_URL) across deploys.
+  "keep_vars": true
+}
