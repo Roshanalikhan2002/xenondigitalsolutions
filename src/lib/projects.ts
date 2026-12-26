@@ -117,21 +117,22 @@ export const projects: Project[] = [
     accent: "#F97023",
   },
   {
-    slug: "keystone-listings",
-    title: "Keystone Listing Platform",
-    industry: "Real Estate",
-    services: ["Machine Learning", "Web Applications", "API Development"],
-    serviceSlugs: ["custom-software", "web-ecommerce"],
+    slug: "motion-graphics",
+    image: "/work/motion-graphics.jpg",
+    title: "Motion Graphics",
+    industry: "Media & Marketing",
+    services: ["Motion Graphics", "AI Animation", "Brand Films"],
+    serviceSlugs: ["video-editing", "graphic-design"],
     summary:
-      "A concept property platform that matches buyers to listings, organizes viewing requests, and keeps agents on one shared record.",
+      "Motion graphics that bring your brand to life: animated titles, 3D shapes, and short brand films with smooth movement and sound.",
     challenge:
-      "Listings, buyer preferences, and viewing requests often sit in separate tools. Agents repeat the same questions, and good matches are missed.",
+      "Static posts and slides are easy to scroll past, and some ideas are hard to explain without movement.",
     approach:
-      "We mapped the path from first search to booked viewing, then defined the listing data and buyer signals a recommendation model would need.",
+      "We agree on the message and style first, sketch the key frames, then animate timing, easing, and sound until the movement feels natural.",
     solution:
-      "The concept includes structured listing search, preference-based recommendations, a viewing request calendar, and an agent dashboard with activity history.",
+      "The concept includes animated titles, 3D brand elements, a keyframed timeline, and exports sized for websites and social channels.",
     outcome:
-      "Internal demonstration of product and data design for real estate. It is not a live client system and includes no real listings or results.",
+      "This is an internal demonstration of how Xenon would structure motion graphics work. It is not a live client engagement and does not include real performance metrics.",
     status: "concept",
     accent: "#F97023",
   },
