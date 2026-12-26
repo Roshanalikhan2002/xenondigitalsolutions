@@ -59,7 +59,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-video-editing",
-    image: "/work/ai-video-editing.jpeg",
+    image: "/work/ai-video-editing-v3.jpg",
     title: "AI Video Editing",
     industry: "Media & Marketing",
     services: ["AI Animation", "Motion Graphics", "Social Cuts"],
