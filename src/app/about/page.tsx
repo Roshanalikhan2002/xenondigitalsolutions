@@ -20,7 +20,7 @@ export default function AboutPage() {
         title="A partner for operators who need technology that holds up in production."
         description="Xenon Digital Solutions helps companies automate operations, commission custom software, and grow a credible digital presence. We serve businesses across the United States and work with clients worldwide."
       />
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-navy">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading title="What we believe" />
@@ -40,23 +40,23 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <aside className="rounded-2xl border border-line bg-paper p-8 lg:col-span-5">
-            <h2 className="text-lg font-semibold text-navy">At a glance</h2>
+          <aside className="rounded-2xl border border-line bg-navy-800 p-8 lg:col-span-5">
+            <h2 className="text-lg font-semibold text-white">At a glance</h2>
             <dl className="mt-5 space-y-4 text-sm">
               <div>
-                <dt className="font-medium text-navy">Positioning</dt>
+                <dt className="font-medium text-white">Positioning</dt>
                 <dd className="mt-1 text-muted">Full-service technology and digital growth partner.</dd>
               </div>
               <div>
-                <dt className="font-medium text-navy">Primary market</dt>
+                <dt className="font-medium text-white">Primary market</dt>
                 <dd className="mt-1 text-muted">United States</dd>
               </div>
               <div>
-                <dt className="font-medium text-navy">Secondary market</dt>
+                <dt className="font-medium text-white">Secondary market</dt>
                 <dd className="mt-1 text-muted">Worldwide</dd>
               </div>
               <div>
-                <dt className="font-medium text-navy">Focus</dt>
+                <dt className="font-medium text-white">Focus</dt>
                 <dd className="mt-1 text-muted">AI automation, custom software, web & ecommerce, SEO & marketing.</dd>
               </div>
             </dl>
@@ -68,8 +68,8 @@ export default function AboutPage() {
           <SectionHeading title="How we show up" description="The operating principles behind every engagement." />
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {whyPoints.map((item) => (
-              <div key={item.title} className="rounded-xl border border-line bg-white p-6">
-                <h3 className="font-semibold text-navy">{item.title}</h3>
+              <div key={item.title} className="rounded-xl border border-line bg-navy-700 p-6">
+                <h3 className="font-semibold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p>
               </div>
             ))}

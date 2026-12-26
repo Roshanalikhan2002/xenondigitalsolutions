@@ -14,10 +14,10 @@ export default function WorkPage() {
     <>
       <PageHero
         eyebrow="Our Work"
-        title="Demonstration projects, clearly labeled."
+        title="Demonstration projects."
         description="Client-approved case studies will replace these concepts when they are available. Until then, every project on this page is an internal demonstration—not a named client engagement."
       />
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-navy">
         <Container>
           <WorkGrid />
         </Container>

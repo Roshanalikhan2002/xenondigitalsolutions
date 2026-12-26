@@ -8,6 +8,13 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://xenondigitalsolutions.com",
   locale: "en_US",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  address: {
+    street: "707 North East St",
+    city: "Bloomington",
+    region: "IL",
+    postalCode: "61701",
+    country: "US",
+  },
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
   social: {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",

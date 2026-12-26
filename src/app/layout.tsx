@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: "/logo.svg",
   },
 };
 
@@ -39,6 +39,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: site.name,
     description: site.description,
     url: site.url,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
     areaServed: ["United States", "Worldwide"],
     slogan: site.tagline,
     knowsAbout: [

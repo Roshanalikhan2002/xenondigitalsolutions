@@ -19,6 +19,12 @@ export function Footer() {
               stronger online presence.
             </p>
             <p className="mt-4 text-sm text-white/68">{site.tagline}</p>
+            <address className="mt-5 text-sm not-italic leading-6 text-white/68">
+              <span className="block font-semibold text-white">Company address</span>
+              {site.address.street}
+              <br />
+              {site.address.city}, {site.address.region} {site.address.postalCode}
+            </address>
             {site.contactEmail ? (
               <p className="mt-5 text-sm">
                 <a className="text-white underline-offset-4 hover:underline" href={`mailto:${site.contactEmail}`}>

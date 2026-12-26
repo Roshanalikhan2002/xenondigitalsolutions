@@ -1,6 +1,8 @@
 export type Project = {
   slug: string;
   title: string;
+  image?: string;
+  imagePosition?: string;
   industry: string;
   services: string[];
   serviceSlugs: string[];
@@ -15,61 +17,65 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "lumen-support",
-    title: "Lumen Support Desk",
+    slug: "ai-automation-software",
+    image: "/work/ai-agents.jpeg",
+    title: "AI Automation Software",
     industry: "Professional Services",
-    services: ["AI Agents", "Chatbots", "RAG Applications"],
+    services: ["Workflow Automation", "CRM Automation", "Custom Software"],
     serviceSlugs: ["ai-automation"],
     summary:
-      "A concept platform for routing customer questions through retrieval-augmented answers, human handoff, and structured follow-up.",
+      "AI automation software that moves each new lead through your workflow: emails are sent, the CRM is updated, invoices are created, and meetings are booked.",
     challenge:
-      "Support teams often split knowledge across help centers, inboxes, and tribal documentation. Customers wait, and answers vary by who is online.",
+      "Teams lose hours repeating the same steps by hand. Follow-ups wait, records fall out of date, and invoices or meetings get missed.",
     approach:
-      "We mapped the support journey from first question to resolution, then designed an architecture that retrieves approved knowledge before generating a reply, with clear escalation rules.",
+      "We map the workflow from the first trigger to the finished task, then decide which steps run automatically and which need a person to approve them.",
     solution:
-      "The concept includes a knowledge index, an agent workspace, conversation routing, and a review queue so teams can approve answers before they become default responses.",
+      "The concept connects email, CRM, invoicing, and calendar tools in one automated flow, with an activity log and approval steps so the team stays in control.",
     outcome:
-      "This is an internal demonstration of how Xenon would structure an AI support program. It is not a live client engagement and does not include real performance metrics.",
+      "This is an internal demonstration of how Xenon would structure AI automation software. It is not a live client engagement and does not include real performance metrics.",
     status: "concept",
-    accent: "#C4420C",
+    accent: "#F97023",
   },
   {
-    slug: "northline-crm",
-    title: "Northline Lead System",
-    industry: "Financial Services",
-    services: ["CRM Automation", "Custom Software", "API Development"],
-    serviceSlugs: ["custom-software", "ai-automation"],
-    summary:
-      "A concept CRM that captures inbound inquiries, scores follow-up, and keeps pipeline activity visible to sales and operations.",
-    challenge:
-      "Leads stall when they live in spreadsheets, disconnected forms, and personal inboxes. Managers cannot see what needs attention.",
-    approach:
-      "We defined intake sources, ownership rules, and a simple pipeline that a mid-size team can actually maintain—without forcing an oversized enterprise suite.",
-    solution:
-      "The concept combines a custom CRM data model, automated assignment, reminder workflows, and a dashboard for open work, stalled deals, and response time.",
-    outcome:
-      "Demonstration concept only. It shows Xenon’s approach to practical CRM design rather than a named client deployment.",
-    status: "concept",
-    accent: "#C4420C",
-  },
-  {
-    slug: "atlas-commerce",
-    title: "Atlas Commerce Studio",
+    slug: "ai-agents-chatbots",
+    image: "/work/ai-agents-chatbots-v2.jpeg",
+    imagePosition: "75% 20%",
+    title: "AI Agents & Chatbots",
     industry: "Ecommerce & Retail",
-    services: ["Shopify Development", "UI/UX Design", "Website Optimization"],
-    serviceSlugs: ["web-ecommerce", "seo-marketing"],
+    services: ["AI Agents", "AI Chatbots", "Voice Agents"],
+    serviceSlugs: ["ai-automation"],
     summary:
-      "A concept storefront focused on clear merchandising, fast product discovery, and a checkout path that reduces friction.",
+      "AI agents and chatbots that answer customers around the clock on your website, phone, and social channels, check order status, and take bookings.",
     challenge:
-      "Many catalogs bury products behind weak navigation, slow pages, and inconsistent product information.",
+      "Customers ask questions at all hours and on many channels. When replies are slow, they leave before buying.",
     approach:
-      "We treated merchandising, search, and checkout as one system: category structure, product templates, and mobile-first layout before visual polish.",
+      "We define what the agent may answer and do, which data it reads, such as orders and calendars, and when it hands the conversation to a person.",
     solution:
-      "The concept includes structured collections, refined product pages, editorial storytelling blocks, and a streamlined cart experience designed for Shopify or a custom storefront.",
+      "The concept shows one agent serving website, phone, and social messages, with order status lookup, bookings, and human handoff.",
     outcome:
-      "Internal demo of storefront UX and information architecture. No live sales data is associated with this concept.",
+      "This is an internal demonstration of how Xenon would structure AI agents and chatbots. It is not a live client engagement and does not include real performance metrics.",
     status: "concept",
-    accent: "#C4420C",
+    accent: "#F97023",
+  },
+  {
+    slug: "ai-video-editing",
+    image: "/work/ai-video-editing.jpeg",
+    title: "AI Video Editing",
+    industry: "Media & Marketing",
+    services: ["AI Animation", "Motion Graphics", "Social Cuts"],
+    serviceSlugs: ["video-editing"],
+    summary:
+      "AI-assisted video editing that turns raw footage into short, captioned clips: cuts, auto captions, and vertical versions ready for social.",
+    challenge:
+      "Editing by hand is slow. Good footage sits unused, and every platform needs its own length, format, and captions.",
+    approach:
+      "We define the message and the platforms first, then let AI handle rough cuts and captions while an editor reviews pacing, wording, and brand style.",
+    solution:
+      "The concept shows one workflow from raw footage to finished clips, with scene selection, auto captions, vertical and wide exports, and an approval step.",
+    outcome:
+      "This is an internal demonstration of how Xenon would structure AI video editing. It is not a live client engagement and does not include real performance metrics.",
+    status: "concept",
+    accent: "#F97023",
   },
   {
     slug: "rivulet-ops",
@@ -88,7 +94,7 @@ export const projects: Project[] = [
     outcome:
       "A labeled concept project illustrating Xenon’s workflow design method. Not a production client system.",
     status: "concept",
-    accent: "#C4420C",
+    accent: "#F97023",
   },
   {
     slug: "harbor-presence",
@@ -107,7 +113,26 @@ export const projects: Project[] = [
     outcome:
       "Demonstration of Xenon’s content architecture and local SEO page design. Not affiliated with a real healthcare provider.",
     status: "concept",
-    accent: "#C4420C",
+    accent: "#F97023",
+  },
+  {
+    slug: "keystone-listings",
+    title: "Keystone Listing Platform",
+    industry: "Real Estate",
+    services: ["Machine Learning", "Web Applications", "API Development"],
+    serviceSlugs: ["custom-software", "web-ecommerce"],
+    summary:
+      "A concept property platform that matches buyers to listings, organizes viewing requests, and keeps agents on one shared record.",
+    challenge:
+      "Listings, buyer preferences, and viewing requests often sit in separate tools. Agents repeat the same questions, and good matches are missed.",
+    approach:
+      "We mapped the path from first search to booked viewing, then defined the listing data and buyer signals a recommendation model would need.",
+    solution:
+      "The concept includes structured listing search, preference-based recommendations, a viewing request calendar, and an agent dashboard with activity history.",
+    outcome:
+      "Internal demonstration of product and data design for real estate. It is not a live client system and includes no real listings or results.",
+    status: "concept",
+    accent: "#F97023",
   },
 ];
 

@@ -89,12 +89,12 @@ export function ContactForm() {
   }
 
   const fieldClass =
-    "mt-1.5 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-accent";
+    "mt-1.5 w-full rounded-md border border-line bg-navy px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-accent";
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative rounded-2xl border border-line bg-white p-5 shadow-card sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="relative rounded-2xl border border-line bg-navy-700 p-5 shadow-card sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white">
           Full name
           <input
             className={cn(fieldClass, errors.fullName && "border-red-500")}
@@ -106,12 +106,12 @@ export function ContactForm() {
             aria-describedby={errors.fullName ? "fullName-error" : undefined}
           />
           {errors.fullName ? (
-            <span id="fullName-error" className="mt-1 block text-xs text-red-600">
+            <span id="fullName-error" className="mt-1 block text-xs text-red-400">
               {errors.fullName}
             </span>
           ) : null}
         </label>
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white">
           Business email
           <input
             className={cn(fieldClass, errors.email && "border-red-500")}
@@ -124,12 +124,12 @@ export function ContactForm() {
             aria-describedby={errors.email ? "email-error" : undefined}
           />
           {errors.email ? (
-            <span id="email-error" className="mt-1 block text-xs text-red-600">
+            <span id="email-error" className="mt-1 block text-xs text-red-400">
               {errors.email}
             </span>
           ) : null}
         </label>
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white">
           Company name
           <input
             className={cn(fieldClass, errors.company && "border-red-500")}
@@ -139,9 +139,9 @@ export function ContactForm() {
             onChange={(event) => update("company", event.target.value)}
             aria-invalid={Boolean(errors.company)}
           />
-          {errors.company ? <span className="mt-1 block text-xs text-red-600">{errors.company}</span> : null}
+          {errors.company ? <span className="mt-1 block text-xs text-red-400">{errors.company}</span> : null}
         </label>
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white">
           Phone <span className="font-normal text-muted">(optional)</span>
           <input
             className={fieldClass}
@@ -152,7 +152,7 @@ export function ContactForm() {
             onChange={(event) => update("phone", event.target.value)}
           />
         </label>
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white">
           Service interested in
           <select
             className={cn(fieldClass, errors.service && "border-red-500")}
@@ -167,9 +167,9 @@ export function ContactForm() {
               </option>
             ))}
           </select>
-          {errors.service ? <span className="mt-1 block text-xs text-red-600">{errors.service}</span> : null}
+          {errors.service ? <span className="mt-1 block text-xs text-red-400">{errors.service}</span> : null}
         </label>
-        <label className="block text-sm font-medium text-navy">
+        <label className="block text-sm font-medium text-white">
           Estimated budget <span className="font-normal text-muted">(optional)</span>
           <select className={fieldClass} name="budget" value={values.budget} onChange={(event) => update("budget", event.target.value)}>
             <option value="">Select a range</option>
@@ -181,7 +181,7 @@ export function ContactForm() {
           </select>
         </label>
       </div>
-      <label className="mt-4 block text-sm font-medium text-navy">
+      <label className="mt-4 block text-sm font-medium text-white">
         Project description
         <textarea
           className={cn(fieldClass, "min-h-32 resize-y", errors.description && "border-red-500")}
@@ -189,7 +189,7 @@ export function ContactForm() {
           value={values.description}
           onChange={(event) => update("description", event.target.value)}
         />
-        {errors.description ? <span className="mt-1 block text-xs text-red-600">{errors.description}</span> : null}
+        {errors.description ? <span className="mt-1 block text-xs text-red-400">{errors.description}</span> : null}
       </label>
       <div className="absolute -left-[9999px]" aria-hidden>
         <label>
@@ -211,7 +211,7 @@ export function ContactForm() {
       </div>
       {message ? (
         <p
-          className={cn("mt-4 rounded-md px-3 py-3 text-sm leading-6", status === "error" ? "bg-red-50 text-red-800" : "bg-paper text-navy")}
+          className={cn("mt-4 rounded-md px-3 py-3 text-sm leading-6", status === "error" ? "bg-red-500/15 text-red-200" : "bg-navy-800 text-white")}
           role="status"
         >
           {message}

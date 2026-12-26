@@ -7,9 +7,9 @@ const styles: Record<Variant, string> = {
   primary:
     "bg-accent text-white hover:bg-accent-600 shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] border border-accent-600",
   secondary:
-    "bg-white text-ink border border-line hover:border-navy/25 hover:bg-paper",
+    "bg-navy-800 text-white border border-white/20 hover:border-white/35 hover:bg-navy-700",
   ghost: "bg-transparent text-white border border-white/25 hover:bg-white/10",
-  invert: "bg-white text-navy hover:bg-paper border border-white",
+  invert: "bg-white text-navy hover:bg-white/90 border border-white",
 };
 
 const sizes = {

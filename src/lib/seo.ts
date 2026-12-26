@@ -31,7 +31,7 @@ export function pageMeta({
       description,
     },
     icons: {
-      icon: "/favicon.svg",
+      icon: "/logo.svg",
     },
   };
 }

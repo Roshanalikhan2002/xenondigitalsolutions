@@ -27,7 +27,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className={cn("display text-3xl sm:text-4xl lg:text-[2.5rem]", invert ? "text-white" : "text-navy")}>
+      <h2 className={cn("display text-3xl sm:text-4xl lg:text-[2.5rem]", invert ? "text-white" : "text-white")}>
         {title}
       </h2>
       {description ? (

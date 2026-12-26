@@ -22,11 +22,16 @@ export default function ContactPage() {
       <section className="section-pad bg-paper">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-semibold tracking-tight text-navy">Start a conversation</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-white">Start a conversation</h2>
             <p className="mt-4 text-[1.05rem] leading-7 text-muted">
-              Use the form for project inquiries. Phone numbers and office addresses are listed only when they are
-              verified for this brand.
+              Use the form for project inquiries.
             </p>
+            <address className="mt-4 text-sm not-italic leading-6 text-muted">
+              <span className="block font-semibold text-white">Company address</span>
+              {site.address.street}
+              <br />
+              {site.address.city}, {site.address.region} {site.address.postalCode}
+            </address>
             {site.contactEmail ? (
               <p className="mt-4 text-sm">
                 Email:{" "}
@@ -39,8 +44,8 @@ export default function ContactPage() {
                 A public inbox has not been configured in this deployment. The form is the supported channel.
               </p>
             )}
-            <div className="mt-8 rounded-xl border border-line bg-white p-5">
-              <h3 className="font-semibold text-navy">Book a consultation</h3>
+            <div className="mt-8 rounded-xl border border-line bg-navy-700 p-5">
+              <h3 className="font-semibold text-white">Book a consultation</h3>
               {site.calendlyUrl ? (
                 <Button href={site.calendlyUrl} className="mt-4 w-full">
                   Open scheduling

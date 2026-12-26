@@ -38,14 +38,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Concept Project · {project.industry}</p>
           <h1 className="display mt-3 max-w-3xl text-4xl sm:text-5xl">{project.title}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">{project.summary}</p>
-          <p className="mt-4 text-sm text-navy/70">{project.services.join(" · ")}</p>
+          <p className="mt-4 text-sm text-white/70">{project.services.join(" · ")}</p>
           <div className="mt-8 overflow-hidden rounded-2xl border border-line">
             <ProjectCover project={project} className="aspect-[21/9] min-h-52" />
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-2">
             {blocks.map(([title, copy]) => (
               <section key={title}>
-                <h2 className="text-xl font-semibold text-navy">{title}</h2>
+                <h2 className="text-xl font-semibold text-white">{title}</h2>
                 <p className="mt-3 leading-7 text-muted">{copy}</p>
               </section>
             ))}

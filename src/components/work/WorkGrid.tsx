@@ -32,7 +32,7 @@ export function WorkGrid() {
             aria-selected={service === filter.id}
             className={cn(
               "rounded-full border px-3 py-1.5 text-sm transition-colors",
-              service === filter.id ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy/30",
+              service === filter.id ? "border-accent bg-accent text-black" : "border-line bg-navy-800 text-white hover:border-white/35",
             )}
             onClick={() => setService(filter.id)}
           >
@@ -42,14 +42,13 @@ export function WorkGrid() {
       </div>
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         {filtered.map((project) => (
-          <Link key={project.slug} href={`/work/${project.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-white">
+          <Link key={project.slug} href={`/work/${project.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-navy-700">
             <ProjectCover project={project} />
             <div className="p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{project.industry}</p>
-              <h2 className="mt-2 text-xl font-semibold text-navy group-hover:text-accent">{project.title}</h2>
-              <p className="mt-1 text-xs font-medium uppercase tracking-wide text-accent">Concept Project</p>
+              <h2 className="mt-2 text-xl font-semibold text-white group-hover:text-accent">{project.title}</h2>
               <p className="mt-3 text-sm leading-6 text-muted">{project.summary}</p>
-              <p className="mt-3 text-sm text-navy/70">{project.services.join(" · ")}</p>
+              <p className="mt-3 text-sm text-white/70">{project.services.join(" · ")}</p>
             </div>
           </Link>
         ))}
