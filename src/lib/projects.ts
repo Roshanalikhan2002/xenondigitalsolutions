@@ -38,20 +38,19 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-agents-chatbots",
-    image: "/work/ai-agents-chatbots-v2.jpeg",
-    imagePosition: "75% 20%",
+    image: "/work/ai-agents-chatbots-v3.jpg",
     title: "AI Agents & Chatbots",
-    industry: "Ecommerce & Retail",
+    industry: "Hospitality",
     services: ["AI Agents", "AI Chatbots", "Voice Agents"],
     serviceSlugs: ["ai-automation"],
     summary:
-      "AI agents and chatbots that answer customers around the clock on your website, phone, and social channels, check order status, and take bookings.",
+      "AI agents and chatbots that answer customers around the clock on your website, phone, and social channels, check availability, and take bookings.",
     challenge:
       "Customers ask questions at all hours and on many channels. When replies are slow, they leave before buying.",
     approach:
-      "We define what the agent may answer and do, which data it reads, such as orders and calendars, and when it hands the conversation to a person.",
+      "We define what the agent may answer and do, which data it reads, such as availability and calendars, and when it hands the conversation to a person.",
     solution:
-      "The concept shows one agent serving website, phone, and social messages, with order status lookup, bookings, and human handoff.",
+      "The concept shows one agent serving website, phone, and social messages, with availability checks, bookings, and human handoff.",
     outcome:
       "This is an internal demonstration of how Xenon would structure AI agents and chatbots. It is not a live client engagement and does not include real performance metrics.",
     status: "concept",
