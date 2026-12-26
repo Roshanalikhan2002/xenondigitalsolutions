@@ -77,21 +77,22 @@ export const projects: Project[] = [
     accent: "#F97023",
   },
   {
-    slug: "rivulet-ops",
-    title: "Rivulet Operations Hub",
-    industry: "Startups & SaaS",
-    services: ["Workflow Automation", "Custom Software", "Integrations"],
-    serviceSlugs: ["ai-automation", "custom-software"],
+    slug: "custom-software-development",
+    image: "/work/custom-software.jpg",
+    title: "Custom Software Development",
+    industry: "Ecommerce & Retail",
+    services: ["Web Applications", "API Development", "Custom Software"],
+    serviceSlugs: ["custom-software", "web-ecommerce"],
     summary:
-      "A concept operations hub that connects intake forms, approvals, and status updates across tools teams already use.",
+      "Custom software built around how your business sells and delivers: online store, cart, order handling, and live delivery tracking in one system.",
     challenge:
-      "Growing teams copy data between forms, chat, and spreadsheets. Work is completed, but the process is opaque and easy to drop.",
+      "Off-the-shelf tools rarely match the way a business works, so teams juggle separate apps for the store, orders, and delivery.",
     approach:
-      "We documented the real handoffs—who starts work, who approves it, and what “done” looks like—then designed automation around those rules.",
+      "We map the journey from product page to doorstep, then build only the screens, data, and integrations that journey needs.",
     solution:
-      "The concept shows a request inbox, approval states, SLA timers, and integration points for CRM, email, and document storage.",
+      "The concept includes a web storefront, a shopping cart, delivery time slots, an order dashboard, and a mobile view where customers follow their order.",
     outcome:
-      "A labeled concept project illustrating Xenon’s workflow design method. Not a production client system.",
+      "This is an internal demonstration of how Xenon would structure custom software development. It is not a live client engagement and does not include real performance metrics.",
     status: "concept",
     accent: "#F97023",
   },
