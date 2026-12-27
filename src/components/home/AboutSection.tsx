@@ -1,30 +1,39 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 
 const points = [
-  { term: "Primary market", detail: "United States" },
-  { term: "Also serving", detail: "Worldwide" },
-  { term: "Services", detail: "Six" },
+  { term: "Six services", detail: "One company" },
+  { term: "One clear problem", detail: "Agreed scope" },
+  { term: "Documented handover", detail: "You stay in control" },
 ];
 
-// Mirrors the Showcase layout, with the image area on the left.
+// Mirrors the Showcase layout, with the image on the left.
 export function AboutSection() {
   return (
     <section
       className="border-t border-accent/25 bg-gradient-to-bl from-navy via-[#2a1205] to-navy py-3 sm:py-8 lg:py-5"
-      aria-labelledby="about-title"
+      aria-labelledby="why-title"
     >
       <div className="px-4 lg:px-6">
         <article className="grid overflow-hidden bg-navy lg:min-h-[min(28rem,calc(100svh-var(--header-h)-2.5rem))] lg:grid-cols-[6fr_5fr]">
-          {/* Image area, left empty for now. Above the text on mobile. */}
-          <div className="relative aspect-video bg-navy-800 lg:aspect-auto" />
+          {/* object-contain keeps the text inside the picture from being cropped. */}
+          <div className="relative aspect-video bg-[#d9cdbd] lg:aspect-auto">
+            <Image
+              src="/showcase/why-choose-us.webp"
+              alt="Why choose Xenon Digital Solutions? An open case holding six services: AI automation, AI agents and chatbots, web application development, SEO and digital marketing, AI video editing and motion graphics."
+              fill
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-contain"
+            />
+          </div>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:pl-10 lg:pr-[4.5rem]">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">About Us</p>
-            <h2 id="about-title" className="mt-2 text-lg font-bold leading-7 text-white sm:text-2xl sm:leading-8">
-              One Team For Your Software And The Customers It Serves
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Why Choose Us</p>
+            <h2 id="why-title" className="mt-2 text-lg font-bold leading-7 text-white sm:text-2xl sm:leading-8">
+              One Company For Your Software And Your Growth
             </h2>
             <p className="mt-3 text-sm leading-6 text-white/80">
-              Xenon Digital Solutions builds AI automation, chatbots and custom software, then helps you get found with
-              SEO, marketing, video and motion. We start with one clear problem, agree what done means and document it.
+              No juggling separate vendors. We build your AI automation, chatbots and custom software, then help
+              customers find you with SEO, marketing, video and motion, so every part works toward the same goal.
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-white/15 pt-5">
               {points.map((point) => (
