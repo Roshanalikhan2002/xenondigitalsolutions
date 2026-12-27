@@ -18,7 +18,8 @@ export const site = {
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
   social: {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/xenondigitalsolutions/",
+    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/xenondigitalsolutionsofficial/",
   },
 } as const;
 

@@ -1,12 +1,18 @@
 import Link from "next/link";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
 import { companyNav, serviceNav, site } from "@/lib/site";
 import { industryDetails } from "@/lib/content";
 
+const socialLinks = [
+  { href: site.social.facebook, label: "Facebook", icon: Facebook },
+  { href: site.social.instagram, label: "Instagram", icon: Instagram },
+  { href: site.social.linkedin, label: "LinkedIn", icon: Linkedin },
+].filter((link) => link.href);
+
 export function Footer() {
   const year = new Date().getFullYear();
-  const hasSocial = Boolean(site.social.linkedin || site.social.instagram);
 
   return (
     <footer className="border-t border-white/10 bg-navy text-white">
@@ -75,20 +81,21 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            {hasSocial ? (
-              <div className="mt-6 flex gap-4 text-sm">
-                {site.social.linkedin ? (
-                  <a href={site.social.linkedin} className="text-white/75 hover:text-white">
-                    LinkedIn
+            <ul className="mt-6 flex gap-3">
+              {socialLinks.map(({ href, label, icon: Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Xenon Digital Solutions on ${label}`}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-colors hover:bg-white"
+                  >
+                    <Icon className="h-5 w-5" aria-hidden />
                   </a>
-                ) : null}
-                {site.social.instagram ? (
-                  <a href={site.social.instagram} className="text-white/75 hover:text-white">
-                    Instagram
-                  </a>
-                ) : null}
-              </div>
-            ) : null}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
