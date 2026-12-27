@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bot, BrainCircuit, Code2, Cpu, MessagesSquare } from "lucide-react";
+import { Bot, Clapperboard, Code2, Cpu, LineChart, Shapes } from "lucide-react";
 import { AboutSection } from "@/components/home/AboutSection";
 import { Showcase } from "@/components/home/Showcase";
 import { Button } from "@/components/ui/Button";
@@ -11,11 +11,12 @@ import { ProjectCover } from "@/components/work/ProjectCover";
 import { projects } from "@/lib/projects";
 
 const strip = [
-  { label: "AI Software", icon: Cpu, href: "/services/custom-software" },
-  { label: "Machine Learning", icon: BrainCircuit, href: "/services/custom-software" },
-  { label: "RAG Chatbots", icon: MessagesSquare, href: "/services/custom-software" },
-  { label: "AI Agents", icon: Bot, href: "/services/ai-automation" },
-  { label: "Software House", icon: Code2, href: "/services/custom-software" },
+  { label: "AI Automation", icon: Cpu, href: "/services/ai-automation" },
+  { label: "AI Agents & Chatbots", icon: Bot, href: "/services/ai-agents-chatbots" },
+  { label: "Custom Software", icon: Code2, href: "/services/custom-software" },
+  { label: "SEO & Marketing", icon: LineChart, href: "/services/seo-marketing" },
+  { label: "AI Video Editing", icon: Clapperboard, href: "/services/video-editing" },
+  { label: "Motion Graphics", icon: Shapes, href: "/services/motion-graphics" },
 ];
 
 export function HomePage() {
@@ -28,18 +29,18 @@ export function HomePage() {
             <div className="pointer-events-none absolute -inset-x-4 -inset-y-8 -z-10 bg-gradient-to-r from-navy via-navy/85 to-transparent sm:-inset-x-8" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Xenon Digital Solutions</p>
             <h1 className="display mt-4 text-4xl text-white sm:text-5xl lg:text-[3.35rem]">
-              AI and ML Software That Moves Your Business Forward.
+              AI Software That Does the Busywork for You.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
-              A software house for AI agents, machine learning, RAG chatbots, and the custom systems your team actually
-              uses.
+              We build AI automation, chatbots and custom software, then bring customers to it with SEO, video and motion.
+              Start with one workflow and grow from there.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/contact" variant="primary" size="lg">
-                Let&apos;s Talk About Your Project
+                Start With One Workflow
               </Button>
-              <Button href="/services/custom-software" variant="ghost" size="lg">
-                Explore Software Development
+              <Button href="/services" variant="ghost" size="lg">
+                See Our Services
               </Button>
             </div>
           </div>
@@ -80,11 +81,11 @@ export function HomePage() {
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
               eyebrow="Services"
-              title="Selected concept projects."
-              description="Until client-approved case studies are published, these demonstrations show how Xenon presents strategy, product, and delivery."
+              title="Six services, shown through concept projects."
+              description="Each card is an internal demonstration of what we build, not a client case study."
             />
-            <Button href="/work" variant="secondary">
-              View all work
+            <Button href="/services" variant="secondary">
+              View all services
             </Button>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -95,7 +96,7 @@ export function HomePage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{project.industry}</p>
                   <h3 className="mt-2 text-lg font-semibold text-white group-hover:text-accent">{project.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted">{project.summary}</p>
-                  <p className="mt-4 text-sm font-medium text-accent">View case study</p>
+                  <p className="mt-4 text-sm font-medium text-accent">See how it works</p>
                 </div>
               </Link>
             ))}

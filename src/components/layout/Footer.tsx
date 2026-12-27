@@ -15,8 +15,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo invert />
             <p className="mt-5 max-w-sm text-sm leading-6 text-white/68">
-              A technology and digital growth partner for businesses that need automation, custom software, and a
-              stronger online presence.
+              AI automation, chatbots, and custom software, with the SEO, marketing, video, and motion that help customers find you.
             </p>
             <p className="mt-4 text-sm text-white/68">{site.tagline}</p>
             <address className="mt-5 text-sm not-italic leading-6 text-white/68">

@@ -17,8 +17,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About Us"
-        title="A partner for operators who need technology that holds up in production."
-        description="Xenon Digital Solutions helps companies automate operations, commission custom software, and grow a credible digital presence. We serve businesses across the United States and work with clients worldwide."
+        title="A technology partner for businesses that want less busywork."
+        description="We build AI automation, AI agents and chatbots, and custom software, and support them with SEO, digital marketing, AI video editing, and motion graphics."
       />
       <section className="section-pad bg-navy">
         <Container className="grid gap-12 lg:grid-cols-12">
@@ -57,7 +57,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <dt className="font-medium text-white">Focus</dt>
-                <dd className="mt-1 text-muted">AI automation, custom software, web & ecommerce, SEO & marketing.</dd>
+                <dd className="mt-1 text-muted">AI automation, agents and chatbots, custom software, SEO and marketing, video and motion.</dd>
               </div>
             </dl>
           </aside>

@@ -50,14 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     areaServed: ["United States", "Worldwide"],
     slogan: site.tagline,
     knowsAbout: [
-      "AI automation",
+      "AI automation software",
+      "AI agents and chatbots",
       "Custom software development",
-      "Web development",
-      "Ecommerce",
       "SEO",
       "Digital marketing",
-      "Graphic design",
-      "AI animation video editing",
+      "AI video editing",
+      "Motion graphics",
     ],
   };
 

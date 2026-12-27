@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Contact Us",
-  description: "Start a project inquiry with Xenon Digital Solutions. Tell us about automation, software, web, or marketing needs.",
+  description: "Tell Xenon Digital Solutions about the automation, chatbot, software, marketing, or video project you have in mind.",
   path: "/contact",
 });
 

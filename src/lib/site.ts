@@ -1,10 +1,10 @@
 export const site = {
   name: "Xenon Digital Solutions",
   shortName: "Xenon",
-  tagline: "Technology That Moves Your Business Forward.",
+  tagline: "AI Software That Does the Busywork.",
   altTagline: "Intelligent Technology. Measurable Growth.",
   description:
-    "Xenon Digital Solutions is a technology and digital growth partner helping businesses build software, grow through SEO and digital marketing, and present their brand with graphic design and AI animation video editing.",
+    "Xenon Digital Solutions builds AI automation software, AI agents and chatbots, and custom software, with SEO, digital marketing, AI video editing, and motion graphics.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://xenondigitalsolutions.com",
   locale: "en_US",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
@@ -34,33 +34,33 @@ export const nav = [
 export const serviceNav = [
   {
     href: "/services/ai-automation",
-    title: "AI & Automation",
-    description: "Agents, chatbots, RAG systems, and operational workflows.",
+    title: "AI Automation Software",
+    description: "Leads, emails, CRM, invoices, and bookings that move on their own.",
+  },
+  {
+    href: "/services/ai-agents-chatbots",
+    title: "AI Agents & Chatbots",
+    description: "Answers and bookings on your website, phone, and social channels.",
   },
   {
     href: "/services/custom-software",
     title: "Custom Software",
-    description: "CRM, ERP, SaaS, machine learning, RAG chatbots, and full software-house delivery.",
-  },
-  {
-    href: "/services/web-ecommerce",
-    title: "Web & Ecommerce",
-    description: "Business websites, Shopify, and conversion-focused stores.",
+    description: "Web apps, online stores, CRMs, dashboards, and SaaS.",
   },
   {
     href: "/services/seo-marketing",
     title: "SEO & Digital Marketing",
-    description: "Technical SEO, content, performance marketing, Meta Ads, and local visibility.",
-  },
-  {
-    href: "/services/graphic-design",
-    title: "Graphic Design",
-    description: "Brand identity, layouts, and visual systems for digital and print.",
+    description: "Local search, content, social, and paid ads, measured together.",
   },
   {
     href: "/services/video-editing",
-    title: "AI Animation Video Editing",
-    description: "AI animation, motion graphics, and edited video with a clear story.",
+    title: "AI Video Editing",
+    description: "Raw footage turned into captioned, ready-to-post videos.",
+  },
+  {
+    href: "/services/motion-graphics",
+    title: "Motion Graphics",
+    description: "Animated titles, explainers, and brand films.",
   },
 ] as const;
 
@@ -74,12 +74,12 @@ export const companyNav = [
 ] as const;
 
 export const serviceInterests = [
-  "AI & Automation",
+  "AI Automation Software",
+  "AI Agents & Chatbots",
   "Custom Software Development",
-  "Web & Ecommerce Development",
   "SEO & Digital Marketing",
-  "Graphic Design",
-  "AI Animation Video Editing",
+  "AI Video Editing",
+  "Motion Graphics",
   "Multiple services / not sure yet",
 ] as const;
 

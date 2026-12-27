@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Button } from "@/components/ui/Button";
 
 export function Showcase() {
   return (
@@ -12,7 +13,7 @@ export function Showcase() {
           {/* First on mobile, right-hand side on desktop. The PNG has a transparent background. */}
           <div className="relative aspect-video lg:order-2 lg:aspect-auto">
             <Image
-              src="/showcase/make-it-move-cutout.png"
+              src="/showcase/make-it-move.webp"
               alt="A designer animating a “Make it move” composition on a large screen"
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
@@ -20,14 +21,17 @@ export function Showcase() {
             />
           </div>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:pl-[4.5rem] lg:pr-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Concept project</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">AI Video &amp; Motion</p>
             <h2 id="showcase-title" className="mt-2 text-lg font-bold leading-7 text-white sm:text-2xl sm:leading-8">
-              Atlas Commerce Studio – A Storefront Where Products Are Easy To Find
+              Video And Motion That Make Your Offer Easy To Understand
             </h2>
             <p className="mt-3 text-sm leading-6 text-white/80">
-              A concept storefront built around clear merchandising and fast product discovery. Structured collections,
-              refined product pages, editorial storytelling and a short path to checkout work together as one system.
+              From raw footage to finished clips: AI-assisted editing, captions and motion graphics, reviewed by a person
+              and sized for your website and social channels.
             </p>
+            <Button href="/services/video-editing" className="mt-6 w-full sm:w-fit">
+              Explore Video Editing
+            </Button>
           </div>
         </article>
       </div>

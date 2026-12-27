@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Home",
   description:
-    "Xenon Digital Solutions helps businesses automate operations, build custom software, and grow online through AI, engineering, and digital marketing.",
+    "AI automation software, AI agents and chatbots, and custom software, plus SEO, digital marketing, AI video editing, and motion graphics.",
   path: "/",
 });
 

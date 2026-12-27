@@ -151,27 +151,3 @@ body {
     overflow-x: auto;
   }
 }
-.hero-drift {
-  animation: hero-drift 48s ease-in-out infinite alternate;
-}
-
-@keyframes hero-drift {
-  from {
-    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
-  }
-  to {
-    transform: scale(1.16) translate3d(1.5%, 1.5%, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-drift {
-    animation: none;
-    transform: none;
-    display: grid !important;
-  }
-
-  .hero-loop-video {
-    display: none !important;
-  }
-}

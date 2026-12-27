@@ -3,9 +3,8 @@ import { aiService } from "@/lib/services";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "AI & Automation",
-  description:
-    "AI agents, chatbots, voice workflows, RAG assistants, and business automation designed around real operations.",
+  title: "AI Automation Software",
+  description: "AI automation software for lead follow-up, CRM updates, invoices, bookings, and everyday workflows.",
   path: "/services/ai-automation",
 });
 

@@ -2,8 +2,8 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 export function CtaBanner({
-  title = "Let's Build Something That Moves Your Business Forward.",
-  description = "Whether you're looking to automate operations, develop custom software, or grow your digital presence, let's discuss what's possible.",
+  title = "Which task should stop taking your team's time?",
+  description = "Tell us about one workflow, product, or campaign. We will suggest a practical first step.",
   cta = "Start Your Project",
   href = "/contact",
 }: {

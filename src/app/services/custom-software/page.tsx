@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Custom Software Development",
-  description: "Custom CRM, ERP, SaaS, machine learning, RAG chatbots, and full software-house delivery built around your workflows.",
+  description: "Custom web applications, online stores, CRMs, dashboards, SaaS products, and APIs.",
   path: "/services/custom-software",
 });
 

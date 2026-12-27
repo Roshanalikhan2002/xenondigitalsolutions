@@ -18,7 +18,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "ai-automation-software",
-    image: "/work/ai-agents.jpeg",
+    image: "/work/ai-automation.webp",
     title: "AI Automation Software",
     industry: "Professional Services",
     services: ["Workflow Automation", "CRM Automation", "Custom Software"],
@@ -38,11 +38,11 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-agents-chatbots",
-    image: "/work/ai-agents-chatbots-v3.jpg",
+    image: "/work/ai-agents-chatbots.webp",
     title: "AI Agents & Chatbots",
     industry: "Hospitality",
     services: ["AI Agents", "AI Chatbots", "Voice Agents"],
-    serviceSlugs: ["ai-automation"],
+    serviceSlugs: ["ai-agents-chatbots"],
     summary:
       "AI agents and chatbots that answer customers around the clock on your website, phone, and social channels, check availability, and take bookings.",
     challenge:
@@ -58,7 +58,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-video-editing",
-    image: "/work/ai-video-editing-v3.jpg",
+    image: "/work/ai-video-editing.webp",
     title: "AI Video Editing",
     industry: "Media & Marketing",
     services: ["AI Animation", "Motion Graphics", "Social Cuts"],
@@ -78,11 +78,11 @@ export const projects: Project[] = [
   },
   {
     slug: "custom-software-development",
-    image: "/work/custom-software.jpg",
+    image: "/work/custom-software.webp",
     title: "Custom Software Development",
     industry: "Ecommerce & Retail",
     services: ["Web Applications", "API Development", "Custom Software"],
-    serviceSlugs: ["custom-software", "web-ecommerce"],
+    serviceSlugs: ["custom-software"],
     summary:
       "Custom software built around how your business sells and delivers: online store, cart, order handling, and live delivery tracking in one system.",
     challenge:
@@ -98,11 +98,11 @@ export const projects: Project[] = [
   },
   {
     slug: "seo-digital-marketing",
-    image: "/work/seo-marketing.jpg",
+    image: "/work/seo-marketing.webp",
     title: "SEO & Digital Marketing",
     industry: "Ecommerce & Retail",
     services: ["Local SEO", "Content Strategy", "Performance Marketing"],
-    serviceSlugs: ["seo-marketing", "web-ecommerce"],
+    serviceSlugs: ["seo-marketing"],
     summary:
       "SEO and digital marketing that help customers find you: local search, social media, paid ads, and email, tracked together in one clear report.",
     challenge:
@@ -118,11 +118,11 @@ export const projects: Project[] = [
   },
   {
     slug: "motion-graphics",
-    image: "/work/motion-graphics.jpg",
+    image: "/work/motion-graphics.webp",
     title: "Motion Graphics",
     industry: "Media & Marketing",
     services: ["Motion Graphics", "AI Animation", "Brand Films"],
-    serviceSlugs: ["video-editing", "graphic-design"],
+    serviceSlugs: ["motion-graphics", "video-editing"],
     summary:
       "Motion graphics that bring your brand to life: animated titles, 3D shapes, and short brand films with smooth movement and sound.",
     challenge:

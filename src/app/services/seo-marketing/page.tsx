@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "SEO & Digital Marketing",
-  description: "Technical SEO, local SEO, content strategy, Google Ads, performance marketing, and Meta Ads without guaranteed-rank claims.",
+  description: "Technical and local SEO, content, social media, Google Ads, and Meta Ads, measured together.",
   path: "/services/seo-marketing",
 });
 

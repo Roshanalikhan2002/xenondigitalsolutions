@@ -8,10 +8,12 @@ import { cn } from "@/lib/utils";
 
 const serviceFilters = [
   { id: "all", label: "All" },
-  { id: "ai-automation", label: "AI & Automation" },
+  { id: "ai-automation", label: "AI Automation" },
+  { id: "ai-agents-chatbots", label: "Agents & Chatbots" },
   { id: "custom-software", label: "Custom Software" },
-  { id: "web-ecommerce", label: "Web & Ecommerce" },
   { id: "seo-marketing", label: "SEO & Marketing" },
+  { id: "video-editing", label: "Video Editing" },
+  { id: "motion-graphics", label: "Motion Graphics" },
 ];
 
 export function WorkGrid() {
