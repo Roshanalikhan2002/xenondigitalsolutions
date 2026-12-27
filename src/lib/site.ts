@@ -7,7 +7,7 @@ export const site = {
     "Xenon Digital Solutions builds AI automation software, AI agents and chatbots, and custom software, with SEO, digital marketing, AI video editing, and motion graphics.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://xenondigitalsolutions.com",
   locale: "en_US",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@xenondigitalsolutions.com",
   address: {
     street: "707 North East St",
     city: "Bloomington",

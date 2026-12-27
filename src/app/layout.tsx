@@ -49,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     },
     areaServed: ["United States", "Worldwide"],
     slogan: site.tagline,
+    email: site.contactEmail,
     sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin].filter(Boolean),
     knowsAbout: [
       "AI automation software",
