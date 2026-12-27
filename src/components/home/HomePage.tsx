@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Bot, BrainCircuit, Code2, Cpu, MessagesSquare } from "lucide-react";
+import { AboutSection } from "@/components/home/AboutSection";
 import { Showcase } from "@/components/home/Showcase";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -101,6 +102,8 @@ export function HomePage() {
           </div>
         </Container>
       </section>
+
+      <AboutSection />
 
       <section className="section-pad bg-navy">
         <Container className="grid gap-10 lg:grid-cols-12">
