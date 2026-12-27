@@ -8,7 +8,7 @@ import { industryDetails } from "@/lib/content";
 const socialLinks = [
   { href: site.social.facebook, label: "Facebook", icon: Facebook },
   { href: site.social.instagram, label: "Instagram", icon: Instagram },
-  { href: site.social.linkedin, label: "LinkedIn", icon: Linkedin },
+  { href: site.social.linkedin || "https://www.linkedin.com/", label: "LinkedIn", icon: Linkedin },
 ].filter((link) => link.href);
 
 export function Footer() {
@@ -89,7 +89,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Xenon Digital Solutions on ${label}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-colors hover:bg-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-black transition-colors [@media(hover:hover)]:hover:bg-white"
                   >
                     <Icon className="h-5 w-5" aria-hidden />
                   </a>
