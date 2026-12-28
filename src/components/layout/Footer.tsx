@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { companyNav, serviceNav, site } from "@/lib/site";
 import { industryDetails } from "@/lib/content";
 
 const socialLinks = [
+  { href: site.whatsapp.url, label: "WhatsApp", icon: WhatsAppIcon },
   { href: site.social.facebook, label: "Facebook", icon: Facebook },
   { href: site.social.instagram, label: "Instagram", icon: Instagram },
   { href: site.social.linkedin || "https://www.linkedin.com/", label: "LinkedIn", icon: Linkedin },
@@ -30,8 +32,18 @@ export function Footer() {
               <br />
               {site.address.city}, {site.address.region} {site.address.postalCode}
             </address>
+            <p className="mt-5 text-sm">
+              <a
+                className="text-white underline-offset-4 hover:underline"
+                href={site.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: {site.whatsapp.number}
+              </a>
+            </p>
             {site.contactEmail ? (
-              <p className="mt-5 text-sm">
+              <p className="mt-2 text-sm">
                 <a className="text-white underline-offset-4 hover:underline" href={`mailto:${site.contactEmail}`}>
                   {site.contactEmail}
                 </a>
@@ -98,7 +110,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pb-16 pt-6 text-xs text-white/50 sm:pb-0 sm:pr-20 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>

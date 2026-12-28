@@ -16,6 +16,7 @@ export const site = {
     country: "US",
   },
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
+  whatsapp: { number: "+1 (786) 527-2223", url: "https://wa.me/17865272223" },
   social: {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/xenondigitalsolutions/",
