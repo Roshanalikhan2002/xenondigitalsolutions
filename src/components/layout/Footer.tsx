@@ -110,7 +110,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pb-16 pt-6 text-xs text-white/50 sm:pb-0 sm:pr-20 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pb-20 pt-6 text-xs text-white/50 sm:pb-0 sm:pr-24 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>

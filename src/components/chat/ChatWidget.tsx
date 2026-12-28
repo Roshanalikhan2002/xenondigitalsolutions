@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Outfit } from "next/font/google";
+import Image from "next/image";
 import { Bot, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/lib/site";
@@ -84,7 +85,7 @@ export function ChatWidget() {
           aria-label="Send an inquiry"
           className={cn(
             chatFont.className,
-            "shimmer fixed bottom-20 right-4 z-40 flex max-h-[calc(100dvh-var(--header-h)-5.5rem)] w-[min(19rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-accent/40 bg-navy-800 shadow-[0_18px_50px_rgba(249,112,35,0.22)] sm:bottom-24 sm:right-6",
+            "shimmer fixed bottom-[6.5rem] right-4 z-40 flex max-h-[calc(100dvh-var(--header-h)-7.5rem)] w-[min(19rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-accent/40 bg-navy-800 shadow-[0_18px_50px_rgba(249,112,35,0.22)] sm:bottom-[7.5rem] sm:right-6",
           )}
         >
           <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-accent to-accent-600 px-4 py-2.5 text-black">
@@ -140,9 +141,17 @@ export function ChatWidget() {
         aria-expanded={open}
         aria-controls="chat-box"
         aria-label={open ? "Close the inquiry box" : "Open the inquiry box"}
-        className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-black shadow-nav sm:bottom-6 sm:right-6"
+        className={cn(
+          "fixed bottom-4 right-4 z-40 flex items-center justify-center rounded-full sm:bottom-6 sm:right-6",
+          open ? "h-14 w-14 bg-accent text-black shadow-nav" : "h-20 w-20 transition-transform duration-300 hover:scale-110",
+        )}
       >
-        {open ? <X className="h-7 w-7" aria-hidden /> : <Bot className="h-7 w-7" aria-hidden />}
+        {open ? (
+          <X className="h-7 w-7" aria-hidden />
+        ) : (
+          // The picture is animated, and the button already has its own label.
+          <Image src="/chat-robot.webp" alt="" width={160} height={168} className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(249,112,35,0.45)]" />
+        )}
       </button>
     </>
   );
