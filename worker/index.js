@@ -34,6 +34,12 @@ async function contact(request, env) {
     fields[key] = value.trim();
   }
 
+  // The chat box asks for less than the contact page form.
+  if (body?.source === "chat") {
+    fields.company ||= "Not given";
+    fields.service ||= "Website chat";
+  }
+
   if (!fields.fullName || !fields.email || !fields.company || !fields.service || !fields.description) {
     return json({ error: "Missing required fields." }, 400);
   }

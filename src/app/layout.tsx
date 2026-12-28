@@ -3,7 +3,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Bot } from "lucide-react";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -75,15 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <a
-          href={site.whatsapp.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Chat with ${site.name} on WhatsApp at ${site.whatsapp.number}`}
-          className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-black shadow-nav sm:bottom-6 sm:right-6"
-        >
-          <Bot className="h-7 w-7" aria-hidden />
-        </a>
+        <ChatWidget />
       </body>
       <GoogleAnalytics gaId="G-LSVD0YKC90" />
     </html>
