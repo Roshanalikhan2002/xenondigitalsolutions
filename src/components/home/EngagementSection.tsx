@@ -70,7 +70,7 @@ export function EngagementSection() {
               title="What To Expect As A Client"
               description="Five habits that keep a project clear, from the first conversation to the handover."
             />
-            <Button href="/contact" variant="secondary" className="mt-8">
+            <Button href="/contact" variant="secondary" className="mt-8 hover:!border-accent hover:!text-accent">
               Talk about your project
             </Button>
           </div>
