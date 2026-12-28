@@ -81,7 +81,7 @@ export function HomePage() {
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
               eyebrow="Services"
-              title="Six services, shown through concept projects."
+              title="Our services, shown through concept projects."
               description="Each card is an internal demonstration of what we build, not a client case study."
             />
             <Button href="/services" variant="secondary">
@@ -89,7 +89,7 @@ export function HomePage() {
             </Button>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {projects.slice(0, 6).map((project) => (
+            {projects.map((project) => (
               <Link key={project.slug} href={`/work/${project.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-navy-700 shadow-card">
                 <ProjectCover project={project} />
                 <div className="p-6">

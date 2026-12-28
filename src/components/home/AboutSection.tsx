@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 
 const points = [
-  { term: "Six services", detail: "One company" },
+  { term: "Multiple services", detail: "One company" },
   { term: "One clear problem", detail: "Agreed scope" },
   { term: "Documented handover", detail: "You stay in control" },
 ];
@@ -20,7 +20,7 @@ export function AboutSection() {
           <div className="relative aspect-video bg-[#d9cdbd] lg:aspect-auto">
             <Image
               src="/showcase/why-choose-us.webp"
-              alt="Why choose Xenon Digital Solutions? An open case holding six services: AI automation, AI agents and chatbots, web application development, SEO and digital marketing, AI video editing and motion graphics."
+              alt="Why choose Xenon Digital Solutions? An open case showing services including AI automation, AI agents and chatbots, web application development, SEO and digital marketing, AI video editing and motion graphics."
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-contain"

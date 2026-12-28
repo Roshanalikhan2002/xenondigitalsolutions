@@ -18,7 +18,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Six services. One team."
+        title="Multiple services. One team."
         description="Automate the work, build the software, and bring customers to it. Take one service or combine them."
       />
       <section className="section-pad bg-navy">
