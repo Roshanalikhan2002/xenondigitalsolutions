@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bot, Clapperboard, Code2, Cpu, LineChart, Shapes } from "lucide-react";
 import { AboutSection } from "@/components/home/AboutSection";
+import { ClosingSection } from "@/components/home/ClosingSection";
 import { EngagementSection } from "@/components/home/EngagementSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { Showcase } from "@/components/home/Showcase";
@@ -110,6 +111,8 @@ export function HomePage() {
       <EngagementSection />
 
       <AboutSection />
+
+      <ClosingSection />
     </>
   );
 }
