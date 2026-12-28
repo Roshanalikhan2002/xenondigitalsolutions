@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Bot, Clapperboard, Code2, Cpu, LineChart, Shapes } from "lucide-react";
 import { AboutSection } from "@/components/home/AboutSection";
+import { EngagementSection } from "@/components/home/EngagementSection";
+import { ProcessSection } from "@/components/home/ProcessSection";
 import { Showcase } from "@/components/home/Showcase";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { CtaBanner } from "@/components/ui/CtaBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { HeroBackdrop } from "@/components/visuals/HeroBackdrop";
 import { ProjectCover } from "@/components/work/ProjectCover";
@@ -59,7 +60,7 @@ export function HomePage() {
                     <Link
                       href={item.href}
                       tabIndex={duplicate ? -1 : undefined}
-                      className="flex h-full items-center justify-center gap-3 whitespace-nowrap px-4 py-5 text-sm font-medium text-white transition-colors hover:bg-navy-800"
+                      className="flex h-full items-center justify-center gap-3 whitespace-nowrap px-4 py-5 text-sm font-medium text-white"
                     >
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-black">
                         <item.icon className="h-[1.125rem] w-[1.125rem]" aria-hidden />
@@ -104,33 +105,11 @@ export function HomePage() {
         </Container>
       </section>
 
+      <ProcessSection />
+
+      <EngagementSection />
+
       <AboutSection />
-
-      <section className="section-pad bg-navy">
-        <Container className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              eyebrow="Collaboration"
-              title="How we work with clients."
-              description="Verified testimonials will appear here when clients authorize them. Until then, this is how an engagement typically feels from the other side of the table."
-            />
-          </div>
-          <div className="grid gap-4 md:grid-cols-3 lg:col-span-7">
-            {[
-              ["Direct access", "You work with the people designing and building the system, not a rotating account layer."],
-              ["Written decisions", "Scope, assumptions, and trade-offs are documented so the project can survive busy weeks."],
-              ["No invented proof", "We do not publish logos, quotes, or metrics that we cannot stand behind."],
-            ].map(([title, copy]) => (
-              <div key={title} className="rounded-xl border border-line p-5">
-                <h3 className="font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{copy}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <CtaBanner />
     </>
   );
 }

@@ -122,7 +122,7 @@ body {
     --fade-in: min(calc(13.5rem + (100vw - 1280px) * 0.4), 26.5rem);
   }
 }
-/* Capabilities strip: scrolls right to left, pauses while hovered or focused. */
+/* Capabilities strip: scrolls right to left, pauses only during keyboard focus so a link can be picked. */
 .marquee {
   overflow: hidden;
 }
@@ -134,8 +134,7 @@ body {
   animation: marquee-left 40s linear infinite;
 }
 
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
+.marquee:has(:focus-visible) .marquee-track {
   animation-play-state: paused;
 }
 
