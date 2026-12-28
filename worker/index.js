@@ -1,4 +1,4 @@
-// Cloudflare Worker for the contact form. Every other request is served from the static build in ./out.
+// Cloudflare Worker: forces https and handles the contact form. Everything else comes from the static build in ./out.
 
 const json = (body, status = 200) => Response.json(body, { status });
 
@@ -64,7 +64,15 @@ async function contact(request, env) {
 
 const worker = {
   async fetch(request, env) {
-    if (new URL(request.url).pathname === "/api/contact") {
+    const url = new URL(request.url);
+
+    // Plain http shows "Not secure" in the browser, so send every such visit to https.
+    if (url.protocol === "http:" && url.hostname !== "localhost" && url.hostname !== "127.0.0.1") {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+
+    if (url.pathname === "/api/contact") {
       return request.method === "POST" ? contact(request, env) : json({ error: "Method not allowed." }, 405);
     }
     return env.ASSETS.fetch(request);

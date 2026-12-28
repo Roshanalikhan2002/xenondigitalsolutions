@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -10,13 +11,13 @@ import { cn } from "@/lib/utils";
 
 // Short name on the circle and highlights for each step, in the same order as processSteps.
 const extras = [
-  { label: "Discover", tags: ["Business Goals", "Constraints", "Problems To Solve"] },
-  { label: "Plan", tags: ["Requirements", "Users", "Success Criteria"] },
-  { label: "Design", tags: ["User Journeys", "Wireframes", "Technical Design"] },
-  { label: "Build", tags: ["Agreed Architecture", "Regular Reviews"] },
-  { label: "Test", tags: ["Functionality", "Performance", "Security"] },
-  { label: "Launch", tags: ["Rollout Plan", "Documentation", "Ownership"] },
-  { label: "Support", tags: ["Maintenance", "Improvements", "Scaling"] },
+  { label: "Discover", icon: "/process/discover.webp", tags: ["Business Goals", "Constraints", "Problems To Solve"] },
+  { label: "Plan", icon: "/process/plan.webp", tags: ["Requirements", "Users", "Success Criteria"] },
+  { label: "Design", icon: "/process/design.webp", tags: ["User Journeys", "Wireframes", "Technical Design"] },
+  { label: "Build", icon: "/process/build.webp", tags: ["Agreed Architecture", "Regular Reviews"] },
+  { label: "Test", icon: "/process/test.webp", tags: ["Functionality", "Performance", "Security"] },
+  { label: "Launch", icon: "/process/launch.webp", tags: ["Rollout Plan", "Documentation", "Ownership"] },
+  { label: "Support", icon: "/process/support.webp", tags: ["Maintenance", "Improvements", "Scaling"] },
 ];
 
 // Distance of the icons from the centre, as a percentage of the circle's box.
@@ -78,15 +79,17 @@ export function ProcessSection() {
                 className="group absolute h-[18%] w-[18%] -translate-x-1/2 -translate-y-1/2 rounded-full"
                 style={position(index)}
               >
-                {/* Empty on purpose: the step's icon goes inside this circle. */}
                 <span
                   className={cn(
-                    "block h-full w-full rounded-full border-2 bg-navy-800 transition duration-300",
+                    "flex h-full w-full items-center justify-center rounded-full border-2 bg-navy-800 transition duration-300",
                     active === index
                       ? "scale-110 border-accent shadow-[0_0_24px_rgba(249,112,35,0.4)]"
                       : "border-line group-hover:border-accent",
                   )}
-                />
+                >
+                  {/* The step name below the circle already labels the button. */}
+                  <Image src={extras[index].icon} alt="" width={96} height={96} className="h-[56%] w-[56%] object-contain" />
+                </span>
                 <span
                   className={cn(
                     "absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[0.6rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 sm:text-xs",
