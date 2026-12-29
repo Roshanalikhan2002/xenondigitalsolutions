@@ -149,7 +149,7 @@ export function Header() {
         <div className="relative isolate flex items-center justify-end gap-2 self-stretch lg:min-w-[10.875rem]">
           {/* Small screens have no nav, so the blend is anchored to the buttons on the right. */}
           <span className="header-blend lg:hidden" aria-hidden />
-          <Button href="/contact" variant="invert" className="hidden sm:inline-flex !h-9 !px-4 !text-[0.8125rem] hover:!border-accent hover:!bg-navy-700 hover:!text-accent">
+          <Button href="/contact" variant="primary" className="hidden sm:inline-flex !h-9 !px-4 !text-[0.8125rem] hover:!border-accent hover:!bg-navy-700 hover:!text-accent">
             Book a Consultation
           </Button>
           <button

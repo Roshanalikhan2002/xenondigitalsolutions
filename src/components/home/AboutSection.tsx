@@ -17,14 +17,15 @@ export function AboutSection() {
     >
       <div className="px-4 lg:px-6">
         <article className="grid overflow-hidden bg-navy lg:min-h-[min(28rem,calc(100svh-var(--header-h)-2.5rem))] lg:grid-cols-[6fr_5fr]">
-          {/* object-contain keeps the text inside the picture from being cropped. */}
-          <div className="relative aspect-video bg-[#d9cdbd] lg:aspect-auto">
+          {/* The whole picture is shown; its top and bottom fade into the box, which may be taller. */}
+          <div className="flex items-center bg-[#2a2a2a]">
             <Image
-              src="/showcase/why-choose-us.webp"
-              alt="Why choose Xenon Digital Solutions? An open case showing services including AI automation, AI agents and chatbots, web application development, SEO and digital marketing, AI video editing and motion graphics."
-              fill
+              src="/showcase/why-choose-us-tools.webp"
+              alt="A pocket multi-tool labelled Xenon Digital Solutions, multiple services, one company. Its blades are AI automation, AI agents and chatbots, custom software, SEO and marketing, AI video editing and motion graphics."
+              width={1600}
+              height={888}
               sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-contain"
+              className="h-auto w-full [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]"
             />
           </div>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:pl-10 lg:pr-[4.5rem]">
