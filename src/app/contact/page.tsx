@@ -44,26 +44,17 @@ export default function ContactPage() {
                 A public inbox has not been configured in this deployment. The form is the supported channel.
               </p>
             )}
-            <div className="mt-8 rounded-xl border border-line bg-navy-700 p-5">
-              <h3 className="font-semibold text-white">Book a consultation</h3>
-              {site.calendlyUrl ? (
-                <Button href={site.calendlyUrl} className="mt-4 w-full">
+            {site.bookingUrl ? (
+              <div className="mt-8 rounded-xl border border-line bg-navy-700 p-5">
+                <h3 className="font-semibold text-white">Book a consultation</h3>
+                <Button href={site.bookingUrl} className="mt-4 w-full">
                   Open scheduling
                 </Button>
-              ) : (
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  Online scheduling can be connected to this page when a booking link is provided. Until then,
-                  request a time in the project description.
-                </p>
-              )}
-            </div>
+              </div>
+            ) : null}
           </div>
           <div className="lg:col-span-8">
             <ContactForm />
-            <p className="mt-4 text-xs leading-5 text-muted">
-              This form currently runs in demo mode: details are validated in the browser and are not emailed or stored
-              until a production inbox is connected.
-            </p>
           </div>
         </Container>
       </section>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { FooterWordmark } from "@/components/layout/FooterWordmark";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { companyNav, serviceNav, site } from "@/lib/site";
@@ -110,13 +111,17 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pb-20 pt-6 text-xs text-white/50 sm:pb-0 sm:pr-24 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
           <p>Serving businesses across the United States and worldwide.</p>
         </div>
       </Container>
+      {/* The space below keeps the floating chat button off the letters. */}
+      <div className="px-2 pb-24 sm:px-4">
+        <FooterWordmark />
+      </div>
     </footer>
   );
 }

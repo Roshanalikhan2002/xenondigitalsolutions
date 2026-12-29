@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Outfit } from "next/font/google";
 import Image from "next/image";
 import { Bot, Send, X } from "lucide-react";
+import { SendError } from "@/components/forms/SendError";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ const chatFont = Outfit({ subsets: ["latin"], display: "swap" });
 const field =
   "block w-full rounded-xl border border-line bg-navy px-3 py-2 text-base leading-5 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent sm:text-sm";
 
-// "undelivered" means nothing reached the team, so the visitor is offered WhatsApp instead.
+// "undelivered" means nothing reached the team, so the visitor is offered email and WhatsApp instead.
 type Status = "idle" | "sending" | "sent" | "undelivered";
 
 export function ChatWidget() {
@@ -25,11 +26,15 @@ export function ChatWidget() {
   const [values, setValues] = useState(empty);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [failure, setFailure] = useState("");
+  // When the box was first opened, to tell people from scripts that submit instantly.
+  const openedAt = useRef(0);
   const firstField = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    openedAt.current ||= Date.now();
     firstField.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -55,11 +60,14 @@ export function ChatWidget() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, source: "chat" }),
+        body: JSON.stringify({ ...values, source: "chat", elapsed: Date.now() - openedAt.current }),
       });
-      const data = (await response.json()) as { ok?: boolean; demo?: boolean };
-      setStatus(response.ok && data.ok && !data.demo ? "sent" : "undelivered");
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+      if (response.ok && data.ok === true) return setStatus("sent");
+      setFailure(data.error ?? "Your message could not be sent.");
+      setStatus("undelivered");
     } catch {
+      setFailure("Your message could not be sent.");
       setStatus("undelivered");
     }
   }
@@ -102,10 +110,10 @@ export function ChatWidget() {
                 Thanks! Our team will reach out to you shortly.
               </p>
             ) : status === "undelivered" ? (
-              <div className="rounded-lg bg-navy-700 p-4 text-sm leading-6 text-white">
-                <p>We could not send this from the website. Send it on WhatsApp so our team receives it.</p>
-                <Button href={whatsappLink} className="mt-4 w-full">
-                  Send on WhatsApp
+              <div className="space-y-3">
+                <SendError message={failure} whatsappHref={whatsappLink} />
+                <Button variant="secondary" className="w-full" onClick={() => setStatus("idle")}>
+                  Try again
                 </Button>
               </div>
             ) : (

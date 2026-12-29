@@ -15,7 +15,7 @@ export const site = {
     postalCode: "61701",
     country: "US",
   },
-  calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
+  bookingUrl: process.env.BOOKING_URL ?? "",
   whatsapp: { number: "+1 (786) 527-2223", url: "https://wa.me/17865272223" },
   social: {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",

@@ -32,7 +32,8 @@ export function Button({
   size = "md",
   type = "button",
   disabled,
-}: Common & { href?: string; type?: "button" | "submit"; disabled?: boolean }) {
+  onClick,
+}: Common & { href?: string; type?: "button" | "submit"; disabled?: boolean; onClick?: () => void }) {
   const cls = cn(
     "inline-flex items-center justify-center gap-2 rounded-md font-medium tracking-[-0.01em] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60",
     styles[variant],
@@ -56,7 +57,7 @@ export function Button({
   }
 
   return (
-    <button type={type} className={cls} disabled={disabled}>
+    <button type={type} className={cls} disabled={disabled} onClick={onClick}>
       {children}
     </button>
   );

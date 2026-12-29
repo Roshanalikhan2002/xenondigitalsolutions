@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { budgetRanges, serviceInterests, site } from "@/lib/site";
+import { SendError } from "@/components/forms/SendError";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -42,8 +43,14 @@ function validate(values: Fields) {
 export function ContactForm() {
   const [values, setValues] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [status, setStatus] = useState<"idle" | "loading" | "demo" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
+  // When the form appeared, to tell people from scripts that submit instantly.
+  const openedAt = useRef(0);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   function update<K extends keyof Fields>(key: K, value: Fields[K]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -54,37 +61,25 @@ export function ContactForm() {
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
-    if (values.website) {
-      setStatus("demo");
-      setMessage("Thanks. If this were a live endpoint, the inquiry would be queued for review.");
-      return;
-    }
 
     setStatus("loading");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, elapsed: Date.now() - openedAt.current }),
       });
-      const data = (await response.json()) as { ok?: boolean; demo?: boolean; error?: string };
-      if (!response.ok) {
-        setStatus("error");
-        setMessage(data.error ?? "The inquiry could not be sent. Please try again.");
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+      if (response.ok && data.ok === true) {
+        setValues(empty);
+        setStatus("sent");
         return;
       }
-      if (data.demo) {
-        setStatus("demo");
-        setMessage(
-          "This form is in demo mode because a backend endpoint is not configured. Your details were validated in the browser and were not submitted to a live inbox.",
-        );
-        return;
-      }
-      setStatus("demo");
-      setMessage("Inquiry received.");
+      setStatus("error");
+      setMessage(data.error ?? "Your message could not be sent.");
     } catch {
       setStatus("error");
-      setMessage("Network error. Please try again.");
+      setMessage("Your message could not be sent. Check your connection and try again.");
     }
   }
 
@@ -201,21 +196,21 @@ export function ContactForm() {
         <Button type="submit" disabled={status === "loading"} size="lg">
           {status === "loading" ? "Submitting…" : "Submit Project Inquiry"}
         </Button>
-        {site.calendlyUrl ? (
-          <a href={site.calendlyUrl} className="text-sm font-medium text-accent hover:text-accent-600">
+        {site.bookingUrl ? (
+          <a href={site.bookingUrl} className="text-sm font-medium text-accent hover:text-accent-600">
             Or book a consultation
           </a>
-        ) : (
-          <p className="text-sm text-muted">Consultation scheduling can be connected to Calendly when a booking URL is provided.</p>
-        )}
+        ) : null}
       </div>
-      {message ? (
-        <p
-          className={cn("mt-4 rounded-md px-3 py-3 text-sm leading-6", status === "error" ? "bg-red-500/15 text-red-200" : "bg-navy-800 text-white")}
-          role="status"
-        >
-          {message}
+      {status === "sent" ? (
+        <p className="mt-4 rounded-md bg-navy-800 px-3 py-3 text-sm leading-6 text-white" role="status">
+          Thank you. We have received your inquiry and will reply by email.
         </p>
+      ) : null}
+      {status === "error" ? (
+        <div className="mt-4">
+          <SendError message={message} />
+        </div>
       ) : null}
     </form>
   );

@@ -194,3 +194,14 @@ body {
     transform: translateX(5px);
   }
 }
+
+/* A glint that keeps crossing the lit part of the footer wordmark. Distances are in viewBox units. */
+.wordmark-streak {
+  animation: wordmark-streak 1.8s linear infinite;
+}
+
+@keyframes wordmark-streak {
+  to {
+    transform: translateX(1300px);
+  }
+}

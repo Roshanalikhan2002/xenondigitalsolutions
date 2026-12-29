@@ -1,20 +1,55 @@
-// Google Apps Script that receives website inquiries: saves them to a Google Sheet and emails the team.
+// Google Apps Script that receives website inquiries: saves each one to this Google Sheet and emails the team.
 // Setup: open a new Google Sheet > Extensions > Apps Script, paste this file, then
-// Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
-// Put the web app URL in Cloudflare as the CONTACT_WEBHOOK_URL variable. Keep that URL private.
+// 1. Project Settings > Script Properties: add SECRET with a long random value.
+// 2. Run "testSetup" once from the editor and allow the permissions.
+// 3. Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+// The web app URL and the secret go into Cloudflare as CONTACT_WEBHOOK_URL and CONTACT_WEBHOOK_SECRET.
 const NOTIFY = "info@xenondigitalsolutions.com";
 const KEYS = ["fullName", "email", "phone", "company", "service", "budget", "description"];
+const HEADINGS = ["Received", "Name", "Email", "Phone", "Company", "Service", "Budget", "Message", "Source", "Email sent"];
 
 function doPost(event) {
-  const data = JSON.parse(event.postData.contents);
-  // The leading apostrophe stops a submitted value from running as a spreadsheet formula.
-  const values = KEYS.map((key) => String(data[key] || "").replace(/^([=+\-@])/, "'$1"));
-  SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].appendRow([new Date(), ...values]);
-  MailApp.sendEmail({
-    to: NOTIFY,
-    replyTo: data.email,
-    subject: "New website inquiry from " + data.fullName,
-    body: KEYS.map((key) => key + ": " + (data[key] || "-")).join("\n"),
-  });
-  return ContentService.createTextOutput("ok");
+  try {
+    const data = JSON.parse(event.postData.contents);
+    const secret = PropertiesService.getScriptProperties().getProperty("SECRET");
+    if (!secret || data.secret !== secret) return reply({ ok: false, error: "Wrong or missing secret." });
+    return reply(deliver(data));
+  } catch (error) {
+    console.error(error);
+    return reply({ ok: false, error: String(error) });
+  }
+}
+
+// Saves the row even if the email fails, so no inquiry is lost. Succeeds only when both worked.
+function deliver(data) {
+  let emailError = "";
+  try {
+    MailApp.sendEmail({
+      to: NOTIFY,
+      replyTo: data.email,
+      name: "Xenon Website",
+      subject: "New website inquiry from " + String(data.fullName).replace(/\s+/g, " "),
+      body: KEYS.concat("source").map((key) => key + ": " + (data[key] || "-")).join("\n"),
+    });
+  } catch (error) {
+    console.error(error);
+    emailError = String(error);
+  }
+
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sheet.getLastRow() === 0) sheet.appendRow(HEADINGS);
+  // A leading apostrophe stores a value as plain text (it is not shown), so nothing can run as a formula.
+  const text = KEYS.concat("source").map((key) => (data[key] ? "'" + data[key] : ""));
+  sheet.appendRow([new Date(), ...text, emailError ? "NO" : "Yes"]);
+
+  return emailError ? { ok: false, error: emailError } : { ok: true };
+}
+
+function reply(result) {
+  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Run from the editor: grants the permissions, then adds a test row and sends a test email.
+function testSetup() {
+  console.log(deliver({ fullName: "Setup test", email: NOTIFY, description: "=1+1 should appear as text.", source: "Setup" }));
 }

@@ -1,0 +1,22 @@
+/*
+ * Paths for the images in the new homepage sections. To fill an empty box, put the file (WebP or AVIF)
+ * in /public/images/home/ and set its path in `src`, for example "/images/home/crm.webp".
+ */
+export type HomeImage = {
+  id: string;
+  src?: string;
+  alt: string;
+  /** Width and height in pixels. They set the shape of the box. */
+  ratio: readonly [number, number];
+};
+
+export const homeImages = {
+  solutionRag: { id: "IMG-01", src: "", alt: "Assistant answering from company documents", ratio: [1440, 1080] },
+  solutionCrm: { id: "IMG-02", src: "", alt: "Sales pipeline screen", ratio: [1440, 1080] },
+  solutionErp: { id: "IMG-03", src: "", alt: "Orders and inventory screen", ratio: [1440, 1080] },
+  solutionSaas: { id: "IMG-04", src: "", alt: "Product on a laptop and a phone", ratio: [1440, 1080] },
+  showreelPoster: { id: "IMG-05", src: "", alt: "Frame from our film work", ratio: [1920, 1080] },
+  clipAdvertisement: { id: "IMG-06", src: "", alt: "Frame from an advertisement", ratio: [1080, 1920] },
+  clipMotion: { id: "IMG-07", src: "", alt: "Frame from an animation", ratio: [1080, 1920] },
+  clipFilm: { id: "IMG-08", src: "", alt: "Frame from a film", ratio: [1080, 1920] },
+} satisfies Record<string, HomeImage>;

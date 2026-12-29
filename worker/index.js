@@ -1,10 +1,15 @@
-// Cloudflare Worker: handles the contact form. Every other request is served from the static build in ./out. The http to https redirect is done by Cloudflare ("Always Use HTTPS").
+// Cloudflare Worker: handles the contact form and the chat box. Every other request is served from the static build in ./out. The http to https redirect is done by Cloudflare ("Always Use HTTPS").
 
 const json = (body, status = 200) => Response.json(body, { status });
 
 // Longest value accepted for each form field.
 const limits = { fullName: 120, email: 200, company: 160, phone: 40, service: 80, budget: 40, description: 5000 };
 const MAX_BODY = 20000;
+// A person cannot fill in the form faster than this; a script can.
+const MIN_FILL_MS = 3000;
+const WEBHOOK_TIMEOUT_MS = 20000;
+
+const NOT_SENT = "Your message could not be sent.";
 
 async function contact(request, env) {
   // Browsers send Origin on POST; refuse submissions made from other websites.
@@ -13,6 +18,13 @@ async function contact(request, env) {
 
   if (!request.headers.get("Content-Type")?.startsWith("application/json")) {
     return json({ error: "Invalid request body." }, 415);
+  }
+
+  // Limits how often one visitor can send. The binding is set in wrangler.jsonc.
+  if (env.CONTACT_LIMITER) {
+    const key = request.headers.get("CF-Connecting-IP") ?? "unknown";
+    const { success } = await env.CONTACT_LIMITER.limit({ key });
+    if (!success) return json({ error: "Too many attempts. Please wait a minute and try again." }, 429);
   }
 
   let body;
@@ -24,8 +36,9 @@ async function contact(request, env) {
     return json({ error: "Invalid request body." }, 400);
   }
 
-  // Honeypot field: only bots fill it in.
-  if (body?.website) return json({ ok: true, demo: true });
+  // Honeypot field: only bots fill it in. Never answer "ok" for something that was not delivered.
+  if (body?.website) return json({ error: NOT_SENT }, 400);
+  if (!(body?.elapsed >= MIN_FILL_MS)) return json({ error: "That was very fast. Please wait a moment and send again." }, 400);
 
   const fields = {};
   for (const [key, max] of Object.entries(limits)) {
@@ -35,7 +48,8 @@ async function contact(request, env) {
   }
 
   // The chat box asks for less than the contact page form.
-  if (body?.source === "chat") {
+  const source = body?.source === "chat" ? "Website chat" : "Contact form";
+  if (source === "Website chat") {
     fields.company ||= "Not given";
     fields.service ||= "Website chat";
   }
@@ -45,21 +59,26 @@ async function contact(request, env) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return json({ error: "Enter a valid email address." }, 400);
 
-  if (!env.CONTACT_WEBHOOK_URL) return json({ ok: true, demo: true });
+  if (!env.CONTACT_WEBHOOK_URL || !env.CONTACT_WEBHOOK_SECRET) {
+    console.error("Contact form: CONTACT_WEBHOOK_URL or CONTACT_WEBHOOK_SECRET is not set.");
+    return json({ error: NOT_SENT }, 503);
+  }
 
-  const failed = () => json({ error: "The inquiry could not be delivered." }, 502);
   try {
     const response = await fetch(env.CONTACT_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(fields),
+      body: JSON.stringify({ ...fields, source, secret: env.CONTACT_WEBHOOK_SECRET }),
+      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });
-    if (!response.ok) return failed();
-  } catch {
-    return failed();
+    // Apps Script answers 200 even when it fails, so only an explicit "ok": true counts.
+    const result = await response.json();
+    if (response.ok && result?.ok === true) return json({ ok: true });
+    console.error("Contact form: the webhook refused the inquiry.", response.status, result?.error);
+  } catch (error) {
+    console.error("Contact form: the webhook could not be reached or did not answer with JSON.", error.message);
   }
-
-  return json({ ok: true, demo: false });
+  return json({ error: NOT_SENT }, 502);
 }
 
 const worker = {

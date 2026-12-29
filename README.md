@@ -11,15 +11,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Contact form (demo mode)
+## Contact form
 
-The inquiry form validates on the client and posts to `POST /api/contact`.
+The contact page and the chat box post to `POST /api/contact`, handled by the Cloudflare Worker in `worker/index.js`. The Worker forwards each inquiry to the Google Apps Script in `contact-webhook.gs`, which saves it to a Google Sheet and emails the team.
 
-- Without `CONTACT_WEBHOOK_URL`, the API returns `{ demo: true }`. The UI states clearly that nothing was delivered to a live inbox.
-- Set `CONTACT_WEBHOOK_URL` to a CRM, email, or serverless webhook to enable production delivery.
-- Optional: `NEXT_PUBLIC_CALENDLY_URL` for consultation booking, `NEXT_PUBLIC_CONTACT_EMAIL` for a public inbox, and social URLs.
-
-Do not submit sensitive data on a demo deployment.
+- Worker secrets: `CONTACT_WEBHOOK_URL` and `CONTACT_WEBHOOK_SECRET`. The same secret is stored in the script's properties as `SECRET`.
+- Without them, or if the script does not answer `{"ok": true}`, the visitor sees an error with the email address and WhatsApp number.
+- `npm run dev` has no Worker, so sending always fails there. Use `npx wrangler dev` to test the form.
+- Optional build variables: `BOOKING_URL` for consultation booking, `NEXT_PUBLIC_CONTACT_EMAIL` for a public inbox, and social URLs.
 
 ## SEO
 

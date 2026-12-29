@@ -34,10 +34,10 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section>
-          <h2 className="text-xl font-semibold text-white">Current demo mode</h2>
+          <h2 className="text-xl font-semibold text-white">Where inquiries are stored</h2>
           <p className="mt-3">
-            Until a production inbox or CRM webhook is configured, form data is validated in the browser and is not
-            stored by this application. Do not submit sensitive personal data to a demo deployment.
+            When you send the contact form or the chat box, your inquiry is saved in Google Sheets and sent to our team by
+            email. Google processes this data for us. To ask us to delete your inquiry, contact us using the details below.
           </p>
         </section>
         <section>
