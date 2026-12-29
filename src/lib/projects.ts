@@ -18,7 +18,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "ai-automation-software",
-    image: "/work/ai-automation.webp",
+    image: "/work/ai-automation-flow.webp",
     title: "AI Automation Software",
     industry: "Professional Services",
     services: ["Workflow Automation", "CRM Automation", "Custom Software"],
