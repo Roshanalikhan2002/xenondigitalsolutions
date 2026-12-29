@@ -3,16 +3,20 @@ import { Bot, Clapperboard, Code2, Cpu, LineChart, Shapes } from "lucide-react";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ClosingSection } from "@/components/home/ClosingSection";
 import { EngagementSection } from "@/components/home/EngagementSection";
+import { FaqSection } from "@/components/home/FaqSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { Showcase } from "@/components/home/Showcase";
 import { ShowreelSection } from "@/components/home/ShowreelSection";
 import { SolutionsSection } from "@/components/home/SolutionsSection";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { WaysToStartSection } from "@/components/home/WaysToStartSection";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { HeroBackdrop } from "@/components/visuals/HeroBackdrop";
 import { ProjectCover } from "@/components/work/ProjectCover";
+import { hero, serviceCards } from "@/content/home";
 import { projects } from "@/lib/projects";
 
 const strip = [
@@ -32,20 +36,19 @@ export function HomePage() {
         <Container className="relative z-10 flex items-center pb-10 pt-8 sm:min-h-[38rem] sm:py-16 lg:min-h-[calc(100svh-var(--header-h))] lg:py-20">
           <div className="relative max-w-2xl">
             <div className="pointer-events-none absolute -inset-x-4 -inset-y-8 -z-10 bg-gradient-to-r from-navy via-navy/85 to-transparent sm:-inset-x-8" />
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Xenon Digital Solutions</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{hero.label}</p>
             <h1 className="display mt-4 text-4xl text-white sm:text-5xl lg:text-[3.35rem]">
-              AI Software That Does the Busywork for You.
+              {hero.title}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/78 sm:text-lg">
-              We build AI automation, chatbots and custom software, then bring customers to it with SEO, video and motion.
-              Start with one workflow and grow from there.
+              {hero.text}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact" variant="primary" size="lg">
-                Start With One Workflow
+              <Button href={hero.primary.href} variant="primary" size="lg">
+                {hero.primary.label}
               </Button>
-              <Button href="/services" variant="ghost" size="lg">
-                See Our Services
+              <Button href={hero.secondary.href} variant="ghost" size="lg">
+                {hero.secondary.label}
               </Button>
             </div>
           </div>
@@ -79,15 +82,13 @@ export function HomePage() {
         </div>
       </section>
 
-      <Showcase />
-
       <section className="section-pad bg-paper">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
-              eyebrow="Services"
-              title="Our services, shown through concept projects."
-              description="Each card is an internal demonstration of what we build, not a client case study."
+              eyebrow={serviceCards.label}
+              title={serviceCards.title}
+              description={serviceCards.text}
             />
             <Button href="/services" variant="secondary">
               View all services
@@ -100,26 +101,35 @@ export function HomePage() {
                 <div className="p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{project.industry}</p>
                   <h3 className="mt-2 text-lg font-semibold text-white group-hover:text-accent">{project.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{project.summary}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted">{serviceCards.summaries[project.slug]}</p>
                   <p className="mt-4 text-sm font-medium text-accent">See how it works</p>
                 </div>
               </Link>
             ))}
           </div>
+          <p className="mt-6 text-sm text-muted">{serviceCards.note}</p>
         </Container>
       </section>
 
       <SolutionsSection />
 
-      <ShowreelSection />
+      <AboutSection />
 
       <IndustriesSection />
+
+      <ShowreelSection />
 
       <ProcessSection />
 
       <EngagementSection />
 
-      <AboutSection />
+      <WaysToStartSection />
+
+      <Showcase />
+
+      <TestimonialsSection />
+
+      <FaqSection />
 
       <ClosingSection />
     </>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { whyChooseUs } from "@/content/home";
 
 const points = [
   { term: "Multiple services", detail: "One company" },
@@ -29,11 +30,10 @@ export function AboutSection() {
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:pl-10 lg:pr-[4.5rem]">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Why Choose Us</p>
             <h2 id="why-title" className="mt-2 text-lg font-bold leading-7 text-white sm:text-2xl sm:leading-8">
-              One Company For Your Software And Your Growth
+              {whyChooseUs.title}
             </h2>
             <p className="mt-3 text-sm leading-6 text-white/80">
-              No juggling separate vendors. We build your AI automation, chatbots and custom software, then help
-              customers find you with SEO, marketing, video and motion, so every part works toward the same goal.
+              {whyChooseUs.text}
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-white/15 pt-5">
               {points.map((point) => (

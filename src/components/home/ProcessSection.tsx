@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { howWeWork } from "@/content/home";
 import { processSteps } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -40,8 +41,8 @@ export function ProcessSection() {
       <Container>
         <SectionHeading
           eyebrow="How We Work"
-          title="One Process, From First Call To Ongoing Support"
-          description="Choose a step to see what happens in it."
+          title={howWeWork.title}
+          description={howWeWork.text}
           align="center"
         />
 

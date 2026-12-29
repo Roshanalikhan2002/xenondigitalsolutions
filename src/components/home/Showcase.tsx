@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { whoWeAre } from "@/content/home";
 
 export function Showcase() {
   return (
@@ -23,11 +24,10 @@ export function Showcase() {
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:pl-[4.5rem] lg:pr-10">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Who We Are</p>
             <h2 id="showcase-title" className="mt-2 text-lg font-bold leading-7 text-white sm:text-2xl sm:leading-8">
-              A Digital Team That Builds Your Software And Helps It Grow
+              {whoWeAre.title}
             </h2>
             <p className="mt-3 text-sm leading-6 text-white/80">
-              Xenon Digital Solutions is based in Bloomington, Illinois. We build AI automation, chatbots and custom software,
-              then help customers find you with SEO, marketing, video and motion graphics.
+              {whoWeAre.text}
             </p>
             <Button href="/about" className="mt-6 w-full sm:w-fit">
               About Our Company

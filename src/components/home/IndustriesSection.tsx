@@ -11,7 +11,7 @@ export function IndustriesSection() {
   return (
     <section className="section-pad border-t border-accent/25 bg-navy">
       <Container>
-        <SectionHeading eyebrow={industries.label} title={industries.title} align="center" />
+        <SectionHeading eyebrow={industries.label} title={industries.title} description={industries.text} align="center" />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {industries.items.map((item, index) => {
             const Icon = icons[index % icons.length];
@@ -24,10 +24,10 @@ export function IndustriesSection() {
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-black">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <span>
+                  <div>
                     <h3 className="text-lg font-semibold text-white group-hover:text-accent">{item.name}</h3>
                     <span className="mt-1 block text-sm leading-6 text-muted">{item.text}</span>
-                  </span>
+                  </div>
                 </Link>
               </li>
             );
