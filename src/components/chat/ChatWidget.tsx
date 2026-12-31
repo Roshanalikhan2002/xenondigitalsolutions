@@ -158,7 +158,7 @@ export function ChatWidget() {
                         key={item.question}
                         type="button"
                         onClick={() => setAsked([...asked, index])}
-                        className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-left text-xs text-white transition-colors hover:bg-accent hover:text-black"
+                        className="rounded-full border-2 border-accent bg-accent/10 px-3.5 py-1.5 text-left text-xs font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-black hover:shadow-[0_4px_14px_rgba(249,112,35,0.5)]"
                       >
                         {item.question}
                       </button>
@@ -199,7 +199,7 @@ export function ChatWidget() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-2xl border border-accent/50 bg-white px-4 py-2.5 text-left text-sm font-semibold leading-5 text-black shadow-[0_10px_30px_rgba(249,112,35,0.35)]"
+            className="rounded-[1.4rem] border-[3px] border-accent bg-gradient-to-br from-white to-accent-50 px-4 py-3 text-left text-sm font-bold leading-5 text-black shadow-[0_0_0_4px_rgba(249,112,35,0.25),0_12px_34px_rgba(249,112,35,0.55)] transition-transform duration-300 hover:scale-105"
           >
             {chat.ideas[idea]}
           </button>
@@ -207,13 +207,13 @@ export function ChatWidget() {
             type="button"
             onClick={() => setIdeasOff(true)}
             aria-label="Hide these messages"
-            className="absolute -left-2 -top-2 rounded-full border border-line bg-navy-800 p-1 text-white"
+            className="absolute -left-2.5 -top-2.5 rounded-full border-2 border-white bg-accent p-1 text-black"
           >
             <X className="h-3 w-3" aria-hidden />
           </button>
           {/* The two dots that make it a thought rather than speech. */}
-          <span className="absolute -bottom-2 right-8 h-2.5 w-2.5 rounded-full bg-white" aria-hidden />
-          <span className="absolute -bottom-4 right-6 h-1.5 w-1.5 rounded-full bg-white" aria-hidden />
+          <span className="absolute -bottom-3 right-8 h-3.5 w-3.5 rounded-full border-2 border-accent bg-white" aria-hidden />
+          <span className="absolute -bottom-6 right-6 h-2.5 w-2.5 rounded-full border-2 border-accent bg-white" aria-hidden />
         </div>
       ) : null}
       <button
