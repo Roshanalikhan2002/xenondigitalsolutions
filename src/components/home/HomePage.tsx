@@ -63,7 +63,7 @@ export function HomePage() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {projects.map((project) => (
-              <Link key={project.slug} href={`/work/${project.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-navy-700 shadow-card">
+              <Link key={project.slug} href={`/services/${project.serviceSlugs[0]}`} className="group overflow-hidden rounded-2xl border border-line bg-navy-700 shadow-card">
                 <ProjectCover project={project} />
                 <div className="p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{project.industry}</p>

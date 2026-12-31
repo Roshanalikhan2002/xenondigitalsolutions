@@ -6,13 +6,13 @@ export const chat = {
   thanks: "Thank you! We have received your details and our team will email you shortly.",
   // The robot thinks these aloud, one after another.
   ideas: [
-    "What are you looking for? 🤔",
-    "Need an AI agent for your business? 🤖",
-    "Want to market your business? 📈",
-    "Tired of repetitive tasks? Let's automate them ⚡",
-    "Need a website or custom software? 💻",
-    "Got videos to edit? 🎬",
-    "Want your brand to move? ✨",
+    "What are you looking for",
+    "Need an AI agent for your business",
+    "Want to market your business",
+    "Tired of repetitive tasks",
+    "Need a website or software",
+    "Got videos to edit",
+    "Want your brand to move",
   ],
   questions: [
     {

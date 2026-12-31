@@ -19,6 +19,10 @@ const chatFont = Outfit({ subsets: ["latin"], display: "swap" });
 const field =
   "block w-full rounded-xl border border-line bg-navy px-3 py-2 text-base leading-5 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent sm:text-sm";
 
+// Outline of the thought cloud, drawn in a 200 x 108 box.
+const CLOUD =
+  "M40 90C18 94 4 78 16 62C0 50 8 26 32 30C32 10 62 4 76 18C88 0 122 0 132 18C150 4 180 12 174 34C196 34 202 62 182 68C194 86 172 100 154 88C142 106 112 106 100 92C86 108 52 106 40 90Z";
+
 // "undelivered" means nothing reached the team, so the visitor is offered email and WhatsApp instead.
 type Status = "idle" | "sending" | "sent" | "undelivered";
 
@@ -195,25 +199,38 @@ export function ChatWidget() {
       ) : null}
       {!open && !ideasOff && idea >= 0 ? (
         // The key restarts the pop animation for every new idea.
-        <div key={idea} className="thought-pop fixed bottom-[6.75rem] right-4 z-40 max-w-[14rem] sm:bottom-[7.75rem] sm:right-6">
+        <div key={idea} className="thought-pop fixed bottom-[7.25rem] right-4 z-40 w-48 sm:bottom-[8.75rem] sm:right-6">
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-[1.4rem] border-[3px] border-accent bg-gradient-to-br from-white to-accent-50 px-4 py-3 text-left text-sm font-bold leading-5 text-black shadow-[0_0_0_4px_rgba(249,112,35,0.25),0_12px_34px_rgba(249,112,35,0.55)] transition-transform duration-300 hover:scale-105"
+            className="relative flex min-h-[5.75rem] w-full items-center justify-center px-6 py-4 text-center text-[0.8rem] font-bold leading-[1.1rem] text-black drop-shadow-[0_8px_18px_rgba(249,112,35,0.55)] transition-transform duration-300 hover:scale-105"
           >
-            {chat.ideas[idea]}
+            {/* The cloud stretches to fit the text; its outlines keep the same thickness. */}
+            <svg viewBox="0 0 200 108" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+              <path d={CLOUD} fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              <path d={CLOUD} fill="#F97023" stroke="#0A0A0A" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="relative">
+              {chat.ideas[idea]}
+              <span
+                className="ml-1 inline-block rotate-6 align-middle text-2xl font-extrabold leading-none text-white [-webkit-text-stroke:4px_#0A0A0A] [paint-order:stroke_fill]"
+                aria-hidden
+              >
+                ?
+              </span>
+            </span>
           </button>
           <button
             type="button"
             onClick={() => setIdeasOff(true)}
             aria-label="Hide these messages"
-            className="absolute -left-2.5 -top-2.5 rounded-full border-2 border-white bg-accent p-1 text-black"
+            className="absolute -right-1 -top-1.5 rounded-full border-2 border-white bg-black p-0.5 text-white"
           >
             <X className="h-3 w-3" aria-hidden />
           </button>
-          {/* The two dots that make it a thought rather than speech. */}
-          <span className="absolute -bottom-3 right-8 h-3.5 w-3.5 rounded-full border-2 border-accent bg-white" aria-hidden />
-          <span className="absolute -bottom-6 right-6 h-2.5 w-2.5 rounded-full border-2 border-accent bg-white" aria-hidden />
+          {/* The two small puffs that lead from the cloud to the robot. */}
+          <span className="absolute -bottom-3 right-9 h-3.5 w-3.5 rounded-full border-2 border-black bg-accent ring-2 ring-white" aria-hidden />
+          <span className="absolute -bottom-6 right-7 h-2 w-2 rounded-full border border-black bg-accent ring-2 ring-white" aria-hidden />
         </div>
       ) : null}
       <button
