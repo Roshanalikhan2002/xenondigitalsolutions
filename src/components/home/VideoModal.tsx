@@ -7,7 +7,8 @@ import { X } from "lucide-react";
 const FADE_MS = 300;
 
 /* A full-screen player on a black background. It fades in, plays at once, and fades out on close. */
-export function VideoModal({ src, poster, title, onClose }: { src: string; poster?: string; title: string; onClose: () => void }) {
+export function VideoModal({ src, poster, title, ratio, onClose }: { src: string; poster?: string; title: string; ratio: readonly [number, number]; onClose: () => void }) {
+  const [width, height] = ratio;
   const [shown, setShown] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -74,7 +75,8 @@ export function VideoModal({ src, poster, title, onClose }: { src: string; poste
         controls
         autoPlay
         playsInline
-        className={`aspect-video w-full max-w-[min(72rem,calc((100vh-8rem)*16/9))] rounded-xl bg-black transition-transform duration-300 ${shown ? "scale-100" : "scale-95"}`}
+        style={{ aspectRatio: `${width} / ${height}`, maxWidth: `min(72rem, calc((100vh - 8rem) * ${width / height}))` }}
+        className={`w-full rounded-xl bg-black transition-transform duration-300 ${shown ? "scale-100" : "scale-95"}`}
       />
     </div>,
     document.body,
