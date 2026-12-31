@@ -39,6 +39,34 @@ export function ChatWidget() {
   const openedAt = useRef(0);
   const firstField = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  // How far the visitor has dragged the robot from its corner, and which way its thoughts should open.
+  const [place, setPlace] = useState({ x: 0, y: 0, left: false, below: false });
+  const robot = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; fromX: number; fromY: number; moved: boolean } | null>(null);
+  // Set when a drag ends, so letting go does not also open the chat.
+  const dragged = useRef(false);
+
+  // Moves the robot, keeping all of it on the screen.
+  function moveTo(x: number, y: number) {
+    const box = robot.current;
+    if (!box) return;
+    // offsetLeft and offsetTop are the corner position, without the drag applied.
+    const nextX = Math.min(Math.max(x, -box.offsetLeft), document.documentElement.clientWidth - box.offsetLeft - box.offsetWidth);
+    const nextY = Math.min(Math.max(y, -box.offsetTop), window.innerHeight - box.offsetTop - box.offsetHeight);
+    setPlace({
+      x: nextX,
+      y: nextY,
+      left: box.offsetLeft + nextX + box.offsetWidth / 2 < window.innerWidth / 2,
+      below: box.offsetTop + nextY < 180,
+    });
+  }
+
+  // A smaller window must not leave the robot outside it.
+  useEffect(() => {
+    const onResize = () => setPlace({ x: 0, y: 0, left: false, below: false });
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -119,7 +147,7 @@ export function ChatWidget() {
           aria-label="Chat with us"
           className={cn(
             chatFont.className,
-            "shimmer fixed bottom-[6.5rem] right-4 z-40 flex max-h-[calc(100dvh-var(--header-h)-7.5rem)] w-[min(19rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-accent/40 bg-navy-800 shadow-[0_18px_50px_rgba(249,112,35,0.22)] sm:bottom-[7.5rem] sm:right-6",
+            "shimmer fixed bottom-[6.5rem] right-4 z-50 flex max-h-[calc(100dvh-var(--header-h)-7.5rem)] w-[min(19rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-accent/40 bg-navy-800 shadow-[0_18px_50px_rgba(249,112,35,0.22)] sm:bottom-[7.5rem] sm:right-6",
           )}
         >
           <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-accent to-accent-600 px-4 py-2.5 text-black">
@@ -193,9 +221,10 @@ export function ChatWidget() {
           </div>
         </div>
       ) : null}
+      <div ref={robot} className="fixed bottom-4 right-4 z-40 h-20 w-20 sm:bottom-6 sm:right-6" style={{ transform: `translate(${place.x}px, ${place.y}px)` }}>
       {!open && !ideasOff && idea >= 0 ? (
         // The key restarts the pop animation for every new idea.
-        <div key={idea} className="thought-pop fixed bottom-[7rem] right-6 z-40 whitespace-nowrap sm:bottom-[8.5rem] sm:right-10">
+        <div key={idea} className={cn("thought-pop absolute whitespace-nowrap", place.left ? "left-0" : "right-0", place.below ? "top-full mt-3" : "bottom-full mb-8")}>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -203,8 +232,7 @@ export function ChatWidget() {
           >
             {chat.ideas[idea]}?
           </button>
-          <span className="absolute -bottom-3 right-8 h-3 w-3 rounded-full border-2 border-accent" aria-hidden />
-          <span className="absolute -bottom-6 right-6 h-2 w-2 rounded-full border-2 border-accent" aria-hidden />
+          <span className={cn("absolute h-3 w-3 rounded-full border-2 border-accent", place.left ? "left-8" : "right-8", place.below ? "-top-3" : "-bottom-3")} aria-hidden />
           <button
             type="button"
             onClick={() => setIdeasOff(true)}
@@ -218,7 +246,32 @@ export function ChatWidget() {
       <button
         ref={toggle}
         type="button"
+        onPointerDown={(event) => {
+          dragged.current = false;
+          if (event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          drag.current = { x: event.clientX, y: event.clientY, fromX: place.x, fromY: place.y, moved: false };
+        }}
+        onPointerMove={(event) => {
+          const start = drag.current;
+          if (!start) return;
+          const dx = event.clientX - start.x;
+          const dy = event.clientY - start.y;
+          // A few pixels of wobble is still a click.
+          if (!start.moved && Math.hypot(dx, dy) < 6) return;
+          start.moved = true;
+          moveTo(start.fromX + dx, start.fromY + dy);
+        }}
+        onPointerUp={() => {
+          dragged.current = drag.current?.moved ?? false;
+          drag.current = null;
+        }}
+        onPointerCancel={() => (drag.current = null)}
         onClick={() => {
+          if (dragged.current) {
+            dragged.current = false;
+            return;
+          }
           // A finished conversation starts fresh the next time the box is opened.
           if (!open && status === "sent") {
             setValues(empty);
@@ -232,11 +285,12 @@ export function ChatWidget() {
         aria-expanded={open}
         aria-controls="chat-box"
         aria-label={open ? "Close the inquiry box" : "Open the inquiry box"}
-        className="fixed bottom-4 right-4 z-40 flex h-20 w-20 items-center justify-center rounded-full transition-transform duration-300 hover:scale-110 sm:bottom-6 sm:right-6"
+        className="flex h-20 w-20 cursor-grab touch-none select-none items-center justify-center rounded-full transition-transform duration-300 hover:scale-110 active:cursor-grabbing"
       >
         {/* The picture is animated, and the button already has its own label. */}
-        <Image src="/chat-robot.webp" alt="" width={160} height={168} className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(249,112,35,0.45)]" />
+        <Image src="/chat-robot.webp" draggable={false} alt="" width={160} height={168} className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(249,112,35,0.45)]" />
       </button>
+      </div>
     </>
   );
 }
