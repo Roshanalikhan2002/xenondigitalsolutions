@@ -41,7 +41,7 @@ export function ShowreelSection() {
         <SectionHeading eyebrow={showreel.label} title={showreel.title} description={showreel.text} align="center" />
         <div className="mx-auto mt-10 max-w-5xl">
           {/* Sized by the screen height too, so the whole picture shows below the header. */}
-          <div className="mx-auto max-w-[max(20rem,calc((100svh-11rem)*16/9))]">
+          <div className="mx-auto max-w-[max(20rem,calc((100svh-11rem)*1.96))]">
             <Player film={showreel.main} sizes="(min-width: 1088px) 1024px, 100vw" />
           </div>
           {clips.length > 0 ? (
