@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Bot, Clapperboard, Code2, Cpu, LineChart, Shapes } from "lucide-react";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ClosingSection } from "@/components/home/ClosingSection";
 import { EngagementSection } from "@/components/home/EngagementSection";
@@ -12,21 +11,13 @@ import { SolutionsSection } from "@/components/home/SolutionsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { WaysToStartSection } from "@/components/home/WaysToStartSection";
 import { Button } from "@/components/ui/Button";
+import { CapabilityStrip } from "@/components/ui/CapabilityStrip";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { HeroBackdrop } from "@/components/visuals/HeroBackdrop";
 import { ProjectCover } from "@/components/work/ProjectCover";
 import { hero, serviceCards } from "@/content/home";
 import { projects } from "@/lib/projects";
-
-const strip = [
-  { label: "AI Automation", icon: Cpu, href: "/services/ai-automation" },
-  { label: "AI Agents & Chatbots", icon: Bot, href: "/services/ai-agents-chatbots" },
-  { label: "Custom Software", icon: Code2, href: "/services/custom-software" },
-  { label: "SEO & Marketing", icon: LineChart, href: "/services/seo-marketing" },
-  { label: "AI Video Editing", icon: Clapperboard, href: "/services/video-editing" },
-  { label: "Motion Graphics", icon: Shapes, href: "/services/motion-graphics" },
-];
 
 export function HomePage() {
   return (
@@ -35,7 +26,8 @@ export function HomePage() {
         <HeroBackdrop />
         <Container className="relative z-10 flex items-center pb-10 pt-8 sm:min-h-[38rem] sm:py-16 lg:min-h-[calc(100svh-var(--header-h))] lg:py-20">
           <div className="relative max-w-2xl">
-            <div className="pointer-events-none absolute -inset-x-4 -inset-y-8 -z-10 bg-gradient-to-r from-navy via-navy/85 to-transparent sm:-inset-x-8" />
+            {/* A blurred shade, so the text stays readable and no box edge shows over the video. */}
+            <div className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-navy/60 blur-3xl sm:-inset-12" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{hero.label}</p>
             <h1 className="display mt-4 text-4xl text-white sm:text-5xl lg:text-[3.35rem]">
               {hero.title}
@@ -55,32 +47,7 @@ export function HomePage() {
         </Container>
       </section>
 
-      <section className="marquee bg-navy pb-8 sm:pb-12" aria-label="Capabilities">
-        <div className="marquee-track">
-          {/* Two identical halves: the track moves left by one half, then loops without a jump. */}
-          {[0, 1].map((half) => (
-            <ul key={half} className="flex flex-1 shrink-0" aria-hidden={half === 1}>
-              {[...strip, ...strip].map((item, index) => {
-                const duplicate = half === 1 || index >= strip.length;
-                return (
-                  <li key={index} className="min-w-[13rem] flex-1 sm:min-w-[15rem]" aria-hidden={duplicate}>
-                    <Link
-                      href={item.href}
-                      tabIndex={duplicate ? -1 : undefined}
-                      className="flex h-full items-center justify-center gap-3 whitespace-nowrap px-4 py-5 text-sm font-medium text-white"
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-black">
-                        <item.icon className="h-[1.125rem] w-[1.125rem]" aria-hidden />
-                      </span>
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          ))}
-        </div>
-      </section>
+      <CapabilityStrip />
 
       <section className="section-pad bg-paper">
         <Container>

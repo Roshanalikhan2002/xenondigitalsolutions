@@ -1,3 +1,4 @@
+import { ClosingSection } from "@/components/home/ClosingSection";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { WorkGrid } from "@/components/work/WorkGrid";
@@ -14,14 +15,18 @@ export default function WorkPage() {
     <>
       <PageHero
         eyebrow="Our Work"
-        title="Demonstration projects."
-        description="Client-approved case studies will replace these concepts when they are available. Until then, every project on this page is an internal demonstration—not a named client engagement."
+        title="Ideas,"
+        highlight="built out."
+        description="Every project here is an internal demonstration, not a named client engagement. Client-approved case studies will replace them when available."
+        image="/work/motion-graphics.webp"
+        imageAlt="Motion graphics concept project"
       />
-      <section className="section-pad bg-navy">
+      <section className="section-pad bg-paper">
         <Container>
           <WorkGrid />
         </Container>
       </section>
+      <ClosingSection compact />
     </>
   );
 }

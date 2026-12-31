@@ -1,8 +1,10 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { CtaBanner } from "@/components/ui/CtaBanner";
+import { ClosingSection } from "@/components/home/ClosingSection";
+import { CapabilityStrip } from "@/components/ui/CapabilityStrip";
 import { Container } from "@/components/ui/Container";
+import { ImageCard } from "@/components/ui/ImageCard";
 import { PageHero } from "@/components/ui/PageHero";
+import { serviceCards } from "@/content/home";
+import { projects } from "@/lib/projects";
 import { pageMeta } from "@/lib/seo";
 import { serviceNav } from "@/lib/site";
 
@@ -18,23 +20,35 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Multiple services. One team."
-        description="Automate the work, build the software, and bring customers to it. Take one service or combine them."
+        title="Multiple services."
+        highlight="One team."
+        description="Automate the work, build the software and bring customers to it. Take one service or combine them."
+        image="/showcase/why-choose-us-tools.webp"
+        imageAlt="A multi-tool showing the six Xenon services"
+        wide
       />
-      <section className="section-pad bg-navy">
-        <Container className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {serviceNav.map((service) => (
-            <Link key={service.href} href={service.href} className="group rounded-2xl border border-line bg-navy-800 p-8">
-              <h2 className="text-2xl font-semibold tracking-tight text-white group-hover:text-accent">{service.title}</h2>
-              <p className="mt-3 text-[1.05rem] leading-7 text-muted">{service.description}</p>
-              <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-accent">
-                View service <ArrowRight className="h-4 w-4" />
-              </span>
-            </Link>
-          ))}
+      <CapabilityStrip className="marquee bg-navy py-3" />
+      <section className="section-pad bg-paper">
+        <Container>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceNav.map((service) => {
+              // Each service page has a concept project that leads with the same service.
+              const project = projects.find((item) => service.href.endsWith(`/${item.serviceSlugs[0]}`));
+              return (
+                <li key={service.href}>
+                  <ImageCard
+                    href={service.href}
+                    image={project?.image ?? "/showcase/why-choose-us-tools.webp"}
+                    title={service.title}
+                    text={(project && serviceCards.summaries[project.slug]) || service.description}
+                  />
+                </li>
+              );
+            })}
+          </ul>
         </Container>
       </section>
-      <CtaBanner />
+      <ClosingSection compact />
     </>
   );
 }

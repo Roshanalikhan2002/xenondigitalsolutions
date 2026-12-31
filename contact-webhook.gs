@@ -42,7 +42,32 @@ function deliver(data) {
   const text = KEYS.concat("source").map((key) => (data[key] ? "'" + data[key] : ""));
   sheet.appendRow([new Date(), ...text, emailError ? "NO" : "Yes"]);
 
+  if (!emailError && data.source !== "Setup") thank(data.email);
+
   return emailError ? { ok: false, error: emailError } : { ok: true };
+}
+
+// The wording is fixed and repeats nothing the visitor typed, so the form cannot be used to send other text to strangers.
+// A failure here is only logged: the inquiry has already reached the team.
+function thank(email) {
+  try {
+    MailApp.sendEmail({
+      to: email,
+      replyTo: NOTIFY,
+      name: "Xenon Digital Solutions",
+      subject: "Thank you for contacting Xenon Digital Solutions",
+      body: [
+        "Hi,",
+        "",
+        "Thank you for getting in touch. We have received your inquiry and our team will reply to you shortly.",
+        "",
+        "Xenon Digital Solutions",
+        "https://xenondigitalsolutions.com",
+      ].join("\n"),
+    });
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 function reply(result) {

@@ -9,7 +9,7 @@ const points = [
 ];
 
 // Mirrors the Showcase layout, with the image on the left.
-export function AboutSection() {
+export function AboutSection({ hideLink = false }: { hideLink?: boolean }) {
   return (
     <section
       className="border-t border-accent/25 bg-gradient-to-bl from-navy via-[#2a1205] to-navy py-3 sm:py-8 lg:py-5"
@@ -44,9 +44,11 @@ export function AboutSection() {
                 </div>
               ))}
             </dl>
-            <Button href="/about" variant="primary" className="mt-6 w-full sm:w-fit">
-              More About Us
-            </Button>
+            {hideLink ? null : (
+              <Button href="/about" variant="primary" className="mt-6 w-full sm:w-fit">
+                More About Us
+              </Button>
+            )}
           </div>
         </article>
       </div>

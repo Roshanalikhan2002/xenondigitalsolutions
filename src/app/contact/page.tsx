@@ -16,12 +16,15 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Tell us what you are trying to move forward."
-        description="Share the business context, the systems you use today, and the outcome you need. We review inquiries in order and respond with next steps—not a generic pitch deck."
+        title="Got a task to drop?"
+        highlight="Tell us."
+        description="Share your business, the tools you use today and the outcome you need. We reply with next steps, not a generic pitch deck."
+        image="/engagement/agree-the-scope.webp"
+        imageAlt="A written scope of work"
       />
       <section className="section-pad bg-paper">
         <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="h-fit rounded-3xl border border-line bg-navy-800 p-6 sm:p-8 lg:col-span-4">
             <h2 className="text-2xl font-semibold tracking-tight text-white">Start a conversation</h2>
             <p className="mt-4 text-[1.05rem] leading-7 text-muted">
               Use the form for project inquiries.

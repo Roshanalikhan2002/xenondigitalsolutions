@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { ProjectCover } from "@/components/work/ProjectCover";
+import { ImageCard } from "@/components/ui/ImageCard";
+import { serviceCards } from "@/content/home";
 import { projects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -42,19 +42,19 @@ export function WorkGrid() {
           </button>
         ))}
       </div>
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project) => (
-          <Link key={project.slug} href={`/work/${project.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-navy-700">
-            <ProjectCover project={project} />
-            <div className="p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{project.industry}</p>
-              <h2 className="mt-2 text-xl font-semibold text-white group-hover:text-accent">{project.title}</h2>
-              <p className="mt-3 text-sm leading-6 text-muted">{project.summary}</p>
-              <p className="mt-3 text-sm text-white/70">{project.services.join(" · ")}</p>
-            </div>
-          </Link>
+          <li key={project.slug}>
+            <ImageCard
+              href={`/work/${project.slug}`}
+              image={project.image!}
+              eyebrow={project.industry}
+              title={project.title}
+              text={serviceCards.summaries[project.slug]}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

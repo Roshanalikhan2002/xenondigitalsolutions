@@ -33,7 +33,7 @@ function position(index: number) {
   };
 }
 
-export function ProcessSection() {
+export function ProcessSection({ hideLink = false }: { hideLink?: boolean }) {
   const [active, setActive] = useState(0);
 
   return (
@@ -125,12 +125,14 @@ export function ProcessSection() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href="/process"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-600"
-                >
-                  See the full process <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
+                {hideLink ? null : (
+                  <Link
+                    href="/process"
+                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-600"
+                  >
+                    See the full process <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                )}
               </div>
             ))}
           </div>

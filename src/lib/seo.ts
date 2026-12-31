@@ -31,8 +31,5 @@ export function pageMeta({
       description,
       images: ["/og.png"],
     },
-    icons: {
-      icon: "/logo.svg",
-    },
   };
 }

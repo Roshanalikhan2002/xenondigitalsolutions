@@ -1,9 +1,11 @@
-import { CtaBanner } from "@/components/ui/CtaBanner";
+import { AboutSection } from "@/components/home/AboutSection";
+import { ClosingSection } from "@/components/home/ClosingSection";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { ImageCard } from "@/components/ui/ImageCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageMeta } from "@/lib/seo";
-import { whyPoints } from "@/lib/content";
 
 export const metadata = pageMeta({
   title: "About Us",
@@ -12,71 +14,62 @@ export const metadata = pageMeta({
   path: "/about",
 });
 
+const values = [
+  {
+    image: "/engagement/start-with-one-workflow.webp",
+    title: "Business First",
+    text: "Technology is planned around your operations and customers, not around a preferred stack.",
+  },
+  {
+    image: "/engagement/people-check-ai.webp",
+    title: "Practical AI",
+    text: "Automation goes where it cuts cost or delay, with a person checking where it matters.",
+  },
+  {
+    image: "/engagement/stay-in-control.webp",
+    title: "Yours To Keep",
+    text: "Clear scope, visible progress and a documented handover. Support continues after launch.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="About Us"
-        title="A technology partner for businesses that want less busywork."
-        description="We build AI automation, AI agents and chatbots, and custom software, and support them with SEO, digital marketing, AI video editing, and motion graphics."
-      />
-      <section className="section-pad bg-navy">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <SectionHeading title="What we believe" />
-            <div className="mt-6 space-y-5 text-[1.05rem] leading-7 text-muted">
-              <p>
-                Serious companies do not need more noise. They need systems that staff will use, websites that explain
-                the offer, and automation that is honest about what software can and cannot do.
-              </p>
-              <p>
-                We work as a compact, senior-minded studio: discovery is thorough, recommendations are specific, and
-                delivery is documented. When a packaged tool is the better choice, we say so. When custom work is
-                justified, we design it to be owned.
-              </p>
-              <p>
-                Xenon does not publish invented client logos, awards, or performance claims. Trust is built through
-                process, writing, and the quality of the work itself.
-              </p>
-            </div>
-          </div>
-          <aside className="rounded-2xl border border-line bg-navy-800 p-8 lg:col-span-5">
-            <h2 className="text-lg font-semibold text-white">At a glance</h2>
-            <dl className="mt-5 space-y-4 text-sm">
-              <div>
-                <dt className="font-medium text-white">Positioning</dt>
-                <dd className="mt-1 text-muted">Full-service technology and digital growth partner.</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-white">Primary market</dt>
-                <dd className="mt-1 text-muted">United States</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-white">Secondary market</dt>
-                <dd className="mt-1 text-muted">Worldwide</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-white">Focus</dt>
-                <dd className="mt-1 text-muted">AI automation, agents and chatbots, custom software, SEO and marketing, video and motion.</dd>
-              </div>
-            </dl>
-          </aside>
-        </Container>
-      </section>
+        title="A technology partner for"
+        highlight="less busywork."
+        description="We build AI automation, chatbots and custom software, then help you grow with marketing, video and motion."
+        image="/showcase/make-it-move.webp"
+        imageAlt="A designer animating a composition on a large screen"
+        contain
+      >
+        <Button href="/contact" size="lg">
+          Start Your Project
+        </Button>
+        <Button href="/services" variant="ghost" size="lg">
+          See Our Services
+        </Button>
+      </PageHero>
+      <AboutSection hideLink />
       <section className="section-pad bg-paper">
         <Container>
-          <SectionHeading title="How we show up" description="The operating principles behind every engagement." />
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {whyPoints.map((item) => (
-              <div key={item.title} className="rounded-xl border border-line bg-navy-700 p-6">
-                <h3 className="font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p>
-              </div>
+          <SectionHeading
+            eyebrow="What We Believe"
+            title="Less noise, more systems your team will use"
+            description="We do not publish invented client logos, awards or performance claims. When a ready-made tool is the better choice, we say so."
+            align="center"
+          />
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {values.map((value) => (
+              <li key={value.title}>
+                <ImageCard {...value} />
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
-      <CtaBanner />
+      <ClosingSection compact />
     </>
   );
 }

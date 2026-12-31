@@ -1,11 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { closing } from "@/content/home";
+import { cn } from "@/lib/utils";
 
-export function ClosingSection() {
+export function ClosingSection({ compact = false }: { compact?: boolean }) {
   return (
     <section className="bg-navy px-4 py-10 lg:px-6 lg:py-14" aria-labelledby="closing-title">
-      <div className="rounded-3xl border border-line bg-navy-800 bg-[radial-gradient(ellipse_at_top,rgba(249,112,35,0.22),transparent_65%)] px-5 py-16 text-center sm:px-10 lg:py-24">
+      <div
+        className={cn(
+          "rounded-3xl border border-line bg-navy-800 bg-[radial-gradient(ellipse_at_top,rgba(249,112,35,0.22),transparent_65%)] px-5 text-center sm:px-10",
+          compact ? "py-12 lg:py-16" : "py-16 lg:py-24",
+        )}
+      >
         <p className="flex items-center justify-center gap-4 text-xs font-semibold uppercase tracking-[0.28em] text-accent">
           <span className="hidden h-px w-10 bg-accent sm:block" aria-hidden />
           Software That Earns Its Place
