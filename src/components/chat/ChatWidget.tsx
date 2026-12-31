@@ -199,12 +199,12 @@ export function ChatWidget() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative block rounded-[2rem] bg-gradient-to-br from-[#FFFDFB]/75 to-[#FFF0E6]/70 px-5 py-3.5 text-center text-[0.9rem] font-extrabold leading-5 text-accent-600 [text-shadow:0_0_8px_rgba(255,255,255,0.9)] shadow-[0_10px_30px_rgba(249,112,35,0.35)] backdrop-blur-[2px] transition-transform duration-300 hover:scale-105"
+            className="block rounded-full border-2 border-accent px-5 py-3 text-[0.95rem] font-extrabold leading-5 text-accent [text-shadow:0_1px_3px_#000,0_0_12px_#000] transition-transform duration-300 hover:scale-105"
           >
             {chat.ideas[idea]}?
-            {/* The tail hanging towards the robot. */}
-            <span className="absolute right-4 top-full -mt-1 h-4 w-5 bg-[#FFF0E6]/70 [clip-path:polygon(0_0,100%_0,100%_100%)]" aria-hidden />
           </button>
+          <span className="absolute -bottom-3 right-8 h-3 w-3 rounded-full border-2 border-accent" aria-hidden />
+          <span className="absolute -bottom-6 right-6 h-2 w-2 rounded-full border-2 border-accent" aria-hidden />
           <button
             type="button"
             onClick={() => setIdeasOff(true)}
