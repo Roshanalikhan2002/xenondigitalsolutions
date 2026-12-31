@@ -7,7 +7,7 @@ export const chat = {
   // The robot thinks these aloud, one after another.
   ideas: [
     "What are you looking for",
-    "Need an AI agent for your business",
+    "Need an AI agent",
     "Want to market your business",
     "Tired of repetitive tasks",
     "Need a website or software",
