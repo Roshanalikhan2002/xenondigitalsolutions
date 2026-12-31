@@ -1,4 +1,4 @@
-// Cloudflare Worker: handles the contact form and the chat box. Every other request is served from the static build in ./out. The http to https redirect is done by Cloudflare ("Always Use HTTPS").
+// Cloudflare Worker: handles the contact form and the chat box, and serves videos in parts. Every other request is served from the static build in ./out. The http to https redirect is done by Cloudflare ("Always Use HTTPS").
 
 const json = (body, status = 200) => Response.json(body, { status });
 
@@ -81,6 +81,33 @@ async function contact(request, env) {
   return json({ error: NOT_SENT }, 502);
 }
 
+// Static assets always send the whole file. Safari will not play a video, and no browser can
+// skip ahead reliably, unless the server can also send just the requested part.
+async function video(request, env) {
+  const response = await env.ASSETS.fetch(request);
+  if (response.status !== 200 || request.method !== "GET") return response;
+
+  const headers = new Headers(response.headers);
+  headers.set("Accept-Ranges", "bytes");
+
+  const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") ?? "");
+  if (!match || (!match[1] && !match[2])) return new Response(response.body, { headers });
+
+  const file = await response.arrayBuffer();
+  const size = file.byteLength;
+  // "bytes=-500" means the last 500 bytes.
+  const start = match[1] ? Number(match[1]) : Math.max(size - Number(match[2]), 0);
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+
+  if (start > end || start >= size) {
+    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+  }
+
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(file.slice(start, end + 1), { status: 206, headers });
+}
+
 const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -88,6 +115,7 @@ const worker = {
     if (url.pathname === "/api/contact") {
       return request.method === "POST" ? contact(request, env) : json({ error: "Method not allowed." }, 405);
     }
+    if (url.pathname.startsWith("/videos/") && url.pathname.endsWith(".mp4")) return video(request, env);
     return env.ASSETS.fetch(request);
   },
 };

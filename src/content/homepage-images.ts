@@ -15,7 +15,7 @@ export const homeImages = {
   solutionCrm: { id: "IMG-02", src: "/images/home/solution-crm.webp", alt: "Sales pipeline screen", ratio: [1440, 1080] },
   solutionErp: { id: "IMG-03", src: "/images/home/solution-erp.webp", alt: "Orders and inventory screen", ratio: [1440, 1080] },
   solutionSaas: { id: "IMG-04", src: "/images/home/solution-saas.webp", alt: "Product on a laptop and a phone", ratio: [1440, 1080] },
-  showreelPoster: { id: "IMG-05", src: "", alt: "Frame from our film work", ratio: [1920, 1080] },
+  showreelPoster: { id: "IMG-05", src: "/videos/nora-poster.webp", alt: "Nora advertisement: 47 customers. One Nora.", ratio: [1920, 1080] },
   clipAdvertisement: { id: "IMG-06", src: "", alt: "Frame from an advertisement", ratio: [1080, 1920] },
   clipMotion: { id: "IMG-07", src: "", alt: "Frame from an animation", ratio: [1080, 1920] },
   clipFilm: { id: "IMG-08", src: "", alt: "Frame from a film", ratio: [1080, 1920] },

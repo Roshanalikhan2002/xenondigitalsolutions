@@ -97,7 +97,7 @@ export const showreel = {
   text: "Campaign-quality video without the cost of a traditional film set. Our creative team directs every frame.",
   action: { label: "Explore Video Services", href: "/services/video-editing" },
   // Set `video` to a file path, for example "/videos/showreel.mp4", to show the play button.
-  main: { title: "Showreel", video: "", poster: homeImages.showreelPoster },
+  main: { title: "Nora", video: "/videos/nora.mp4", poster: homeImages.showreelPoster },
   clips: [
     { title: "AI Advertisement", video: "", poster: homeImages.clipAdvertisement },
     { title: "Motion Graphics", video: "", poster: homeImages.clipMotion },
