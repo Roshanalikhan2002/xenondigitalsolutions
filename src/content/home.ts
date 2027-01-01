@@ -99,7 +99,7 @@ export const showreel = {
   // Set `video` to a file path, for example "/videos/showreel.mp4", to show the play button.
   main: { title: "Nora", video: "/videos/nora.mp4", poster: homeImages.showreelPoster },
   clips: [
-    { title: "AI Advertisement", video: "", poster: homeImages.clipAdvertisement },
+    { title: "AI Advertisement", video: "/videos/ai-advertisement.mp4", poster: homeImages.clipAdvertisement },
     { title: "Motion Graphics", video: "/videos/motion-graphics.mp4", poster: homeImages.clipMotion },
     { title: "AI Film", video: "/videos/ai-film.mp4", poster: homeImages.clipFilm },
   ],
