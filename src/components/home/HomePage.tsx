@@ -27,7 +27,7 @@ export function HomePage() {
         <Container className="relative z-10 flex items-center pb-10 pt-8 sm:min-h-[38rem] sm:py-16 lg:min-h-[calc(100svh-var(--header-h))] lg:py-20">
           <div className="relative max-w-2xl">
             {/* A blurred shade, so the text stays readable and no box edge shows over the video. */}
-            <div className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-navy/60 blur-3xl sm:-inset-12" />
+            <div className="pointer-events-none absolute -inset-y-6 -left-6 right-1/3 -z-10 rounded-full bg-navy/60 blur-3xl sm:-inset-y-12 sm:-left-12 lg:-right-12" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{hero.label}</p>
             <h1 className="display mt-4 text-4xl text-white sm:text-5xl lg:text-[3.35rem]">
               {hero.title}

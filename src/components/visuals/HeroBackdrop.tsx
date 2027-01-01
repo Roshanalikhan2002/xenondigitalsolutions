@@ -10,9 +10,9 @@ export function HeroBackdrop() {
         <img src="/hero/hero-mobile.webp" alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       </picture>
       <HeroLoopVideo />
-      <div className="absolute inset-0 bg-navy/40 lg:bg-navy/20" />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/90 from-[8%] via-navy/55 to-navy/30 lg:from-navy/95 lg:via-navy/55 lg:to-navy/10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/50 lg:from-navy/75 lg:to-navy/40" />
+      <div className="absolute inset-0 bg-navy/10 lg:bg-navy/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/85 from-[8%] via-navy/40 to-transparent lg:from-navy/95 lg:via-navy/55 lg:to-navy/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-navy/20 lg:from-navy/75 lg:to-navy/40" />
     </div>
   );
 }
