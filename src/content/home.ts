@@ -7,8 +7,8 @@ export const metaDescription =
 
 export const hero = {
   label: "Xenon Digital Solutions",
-  title: "AI Automation And Custom Software For Growing Businesses",
-  text: "We take repetitive work off your team, then bring you more customers through search, advertising and film.",
+  title: "AI Automation, Agents, SEO, Marketing And AI Video Editing",
+  text: "Plus custom software and motion graphics. One team that takes repetitive work off your business and brings you more customers.",
   primary: { label: "Book a Consultation", href: "/contact" },
   secondary: { label: "See Our Services", href: "/services" },
 };
