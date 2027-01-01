@@ -22,9 +22,9 @@ import { projects } from "@/lib/projects";
 export function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-navy text-white sm:min-h-[38rem] lg:min-h-[calc(100svh-var(--header-h))]">
+      <section className="relative overflow-hidden bg-navy text-white min-h-[calc(100svh-var(--header-h))] sm:min-h-[38rem] lg:min-h-[calc(100svh-var(--header-h))]">
         <HeroBackdrop />
-        <Container className="relative z-10 flex items-center pb-10 pt-8 sm:min-h-[38rem] sm:py-16 lg:min-h-[calc(100svh-var(--header-h))] lg:py-20">
+        <Container className="relative z-10 flex items-center pb-10 pt-8 min-h-[calc(100svh-var(--header-h))] sm:min-h-[38rem] sm:py-16 lg:min-h-[calc(100svh-var(--header-h))] lg:py-20">
           <div className="relative max-w-2xl">
             {/* A blurred shade, so the text stays readable and no box edge shows over the video. */}
             <div className="pointer-events-none absolute -inset-y-6 -left-6 right-1/3 -z-10 rounded-full bg-navy/60 blur-3xl sm:-inset-y-12 sm:-left-12 lg:-right-12" />
