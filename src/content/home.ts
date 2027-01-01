@@ -100,8 +100,8 @@ export const showreel = {
   main: { title: "Nora", video: "/videos/nora.mp4", poster: homeImages.showreelPoster },
   clips: [
     { title: "AI Advertisement", video: "", poster: homeImages.clipAdvertisement },
-    { title: "Motion Graphics", video: "", poster: homeImages.clipMotion },
-    { title: "AI Film", video: "", poster: homeImages.clipFilm },
+    { title: "Motion Graphics", video: "/videos/motion-graphics.mp4", poster: homeImages.clipMotion },
+    { title: "AI Film", video: "/videos/ai-film.mp4", poster: homeImages.clipFilm },
   ],
 };
 

@@ -17,6 +17,6 @@ export const homeImages = {
   solutionSaas: { id: "IMG-04", src: "/images/home/solution-saas.webp", alt: "Product on a laptop and a phone", ratio: [1440, 1080] },
   showreelPoster: { id: "IMG-05", src: "/videos/nora-poster.webp", alt: "Nora advertisement: 47 customers. One Nora.", ratio: [1920, 980] },
   clipAdvertisement: { id: "IMG-06", src: "", alt: "Frame from an advertisement", ratio: [1080, 1920] },
-  clipMotion: { id: "IMG-07", src: "", alt: "Frame from an animation", ratio: [1080, 1920] },
-  clipFilm: { id: "IMG-08", src: "", alt: "Frame from a film", ratio: [1080, 1920] },
+  clipMotion: { id: "IMG-07", src: "/videos/motion-graphics-poster.webp", alt: "Frame from an animation", ratio: [1080, 1920] },
+  clipFilm: { id: "IMG-08", src: "/videos/ai-film-poster.webp", alt: "Frame from a film", ratio: [1080, 1920] },
 } satisfies Record<string, HomeImage>;

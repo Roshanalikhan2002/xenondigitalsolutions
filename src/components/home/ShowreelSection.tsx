@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { Play } from "lucide-react";
+import { LoopingClip } from "@/components/home/LoopingClip";
 import { VideoModal } from "@/components/home/VideoModal";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -46,7 +47,11 @@ export function ShowreelSection() {
             <ul className="mt-3 grid grid-cols-3 gap-3 sm:mt-6 sm:gap-6">
               {showreel.clips.map((clip) => (
                 <li key={clip.title}>
-                  <Player film={clip} sizes="(min-width: 1088px) 325px, 33vw" />
+                  {clip.video ? (
+                    <LoopingClip src={clip.video} poster={clip.poster.src} title={clip.title} ratio={clip.poster.ratio} />
+                  ) : (
+                    <Player film={clip} sizes="(min-width: 1088px) 325px, 33vw" />
+                  )}
                   <h3 className="mt-3 text-center text-sm font-semibold text-white sm:text-base">{clip.title}</h3>
                 </li>
               ))}
