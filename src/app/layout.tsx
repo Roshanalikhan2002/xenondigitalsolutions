@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { site } from "@/lib/site";
 import "./globals.css";
+
+const gaId = "G-LSVD0YKC90";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -81,7 +83,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ChatWidget />
       </body>
-      <GoogleAnalytics gaId="G-LSVD0YKC90" />
+      {/* Google Analytics waits until the page has loaded and the browser is free, so it never slows the visitor down. */}
+      <Script id="ga-init" strategy="lazyOnload">
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${gaId}");`}
+      </Script>
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" />
     </html>
   );
 }
