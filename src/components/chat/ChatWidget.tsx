@@ -39,33 +39,69 @@ export function ChatWidget() {
   const openedAt = useRef(0);
   const firstField = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  // How far the visitor has dragged the robot from its corner, and which way its thoughts should open.
-  const [place, setPlace] = useState({ x: 0, y: 0, left: false, below: false });
+  // How far the robot has been pulled from its corner, and the corner's centre, where the rope is tied.
+  const [pull, setPull] = useState({ x: 0, y: 0, homeX: 0, homeY: 0 });
+  const away = pull.x !== 0 || pull.y !== 0;
   const robot = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; fromX: number; fromY: number; moved: boolean } | null>(null);
+  // The running frame of the spring that takes the robot home.
+  const spring = useRef(0);
   // Set when a drag ends, so letting go does not also open the chat.
   const dragged = useRef(false);
 
-  // Moves the robot, keeping all of it on the screen.
+  // Moves the robot with the pointer, keeping all of it on the screen.
   function moveTo(x: number, y: number) {
     const box = robot.current;
     if (!box) return;
-    // offsetLeft and offsetTop are the corner position, without the drag applied.
-    const nextX = Math.min(Math.max(x, -box.offsetLeft), document.documentElement.clientWidth - box.offsetLeft - box.offsetWidth);
-    const nextY = Math.min(Math.max(y, -box.offsetTop), window.innerHeight - box.offsetTop - box.offsetHeight);
-    setPlace({
-      x: nextX,
-      y: nextY,
-      left: box.offsetLeft + nextX + box.offsetWidth / 2 < window.innerWidth / 2,
-      below: box.offsetTop + nextY < 180,
+    // offsetLeft and offsetTop are the corner position, without the pull applied.
+    setPull({
+      x: Math.min(Math.max(x, -box.offsetLeft), document.documentElement.clientWidth - box.offsetLeft - box.offsetWidth),
+      y: Math.min(Math.max(y, -box.offsetTop), window.innerHeight - box.offsetTop - box.offsetHeight),
+      homeX: box.offsetLeft + box.offsetWidth / 2,
+      homeY: box.offsetTop + box.offsetHeight / 2,
     });
   }
 
-  // A smaller window must not leave the robot outside it.
+  // Lets go of the rope: the robot flies back, overshoots a little and settles.
+  function release() {
+    if (!drag.current) return;
+    dragged.current = drag.current.moved;
+    drag.current = null;
+    if (!dragged.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setPull((current) => ({ ...current, x: 0, y: 0 }));
+
+    let { x, y } = pull;
+    let speedX = 0;
+    let speedY = 0;
+    let before = performance.now();
+    const step = (now: number) => {
+      // A tab left in the background must not make the spring jump.
+      const time = Math.min(Math.max(now - before, 0) / 1000, 0.032);
+      before = now;
+      // Stiffness 260 pulls towards the corner; damping 15 leaves a small bounce.
+      speedX += (-260 * x - 15 * speedX) * time;
+      speedY += (-260 * y - 15 * speedY) * time;
+      x += speedX * time;
+      y += speedY * time;
+      const resting = Math.hypot(x, y) < 0.5 && Math.hypot(speedX, speedY) < 10;
+      setPull((current) => ({ ...current, x: resting ? 0 : x, y: resting ? 0 : y }));
+      if (!resting) spring.current = requestAnimationFrame(step);
+    };
+    spring.current = requestAnimationFrame(step);
+  }
+
+  // A resized window moves the corner, so the robot goes straight back to it.
   useEffect(() => {
-    const onResize = () => setPlace({ x: 0, y: 0, left: false, below: false });
+    const onResize = () => {
+      cancelAnimationFrame(spring.current);
+      drag.current = null;
+      setPull({ x: 0, y: 0, homeX: 0, homeY: 0 });
+    };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(spring.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -138,8 +174,24 @@ export function ChatWidget() {
       .join("\n"),
   )}`;
 
+  // The rope sags while it is slack, and gets straighter and thinner as it is stretched.
+  const length = Math.hypot(pull.x, pull.y);
+  const width = Math.max(3, 11 - length / 80);
+  const rope = `M ${pull.homeX} ${pull.homeY} Q ${pull.homeX + pull.x / 2} ${pull.homeY + pull.y / 2 + Math.max(0, 240 - length) * 0.2} ${pull.homeX + pull.x} ${pull.homeY + pull.y}`;
+
   return (
     <>
+      {away ? (
+        <svg className="pointer-events-none fixed inset-0 z-[39] h-full w-full" aria-hidden>
+          <g className="fill-none" strokeLinecap="round">
+            <path d={rope} className="stroke-accent" strokeWidth={width} />
+            {/* Light twists along the middle make the line read as a rope. */}
+            <path d={rope} className="stroke-white/40" strokeWidth={width * 0.6} strokeDasharray="2 9" />
+          </g>
+          {/* The sticky patch that holds the rope to the corner. */}
+          <circle cx={pull.homeX} cy={pull.homeY} r={width + 3} className="fill-accent" />
+        </svg>
+      ) : null}
       {open ? (
         <div
           id="chat-box"
@@ -221,10 +273,10 @@ export function ChatWidget() {
           </div>
         </div>
       ) : null}
-      <div ref={robot} className="fixed bottom-4 right-4 z-40 h-20 w-20 sm:bottom-6 sm:right-6" style={{ transform: `translate(${place.x}px, ${place.y}px)` }}>
-      {!open && !ideasOff && idea >= 0 ? (
+      <div ref={robot} className="fixed bottom-4 right-4 z-40 h-20 w-20 sm:bottom-6 sm:right-6" style={{ transform: `translate(${pull.x}px, ${pull.y}px)` }}>
+      {!open && !away && !ideasOff && idea >= 0 ? (
         // The key restarts the pop animation for every new idea.
-        <div key={idea} className={cn("thought-pop absolute whitespace-nowrap", place.left ? "left-0" : "right-0", place.below ? "top-full mt-3" : "bottom-full mb-8")}>
+        <div key={idea} className="thought-pop absolute bottom-full right-0 mb-8 whitespace-nowrap">
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -232,7 +284,7 @@ export function ChatWidget() {
           >
             {chat.ideas[idea]}?
           </button>
-          <span className={cn("absolute h-3 w-3 rounded-full border-2 border-accent", place.left ? "left-8" : "right-8", place.below ? "-top-3" : "-bottom-3")} aria-hidden />
+          <span className="absolute -bottom-3 right-8 h-3 w-3 rounded-full border-2 border-accent" aria-hidden />
           <button
             type="button"
             onClick={() => setIdeasOff(true)}
@@ -250,7 +302,9 @@ export function ChatWidget() {
           dragged.current = false;
           if (event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
-          drag.current = { x: event.clientX, y: event.clientY, fromX: place.x, fromY: place.y, moved: false };
+          // Catching the robot mid-bounce stops the spring where it is.
+          cancelAnimationFrame(spring.current);
+          drag.current = { x: event.clientX, y: event.clientY, fromX: pull.x, fromY: pull.y, moved: away };
         }}
         onPointerMove={(event) => {
           const start = drag.current;
@@ -262,11 +316,8 @@ export function ChatWidget() {
           start.moved = true;
           moveTo(start.fromX + dx, start.fromY + dy);
         }}
-        onPointerUp={() => {
-          dragged.current = drag.current?.moved ?? false;
-          drag.current = null;
-        }}
-        onPointerCancel={() => (drag.current = null)}
+        onPointerUp={release}
+        onPointerCancel={release}
         onClick={() => {
           if (dragged.current) {
             dragged.current = false;

@@ -1,6 +1,7 @@
 export const site = {
   name: "Xenon Digital Solutions",
   shortName: "Xenon",
+  homeTitle: "AI Automation, Agents, SEO, Marketing & AI Video Editing",
   tagline: "AI Software That Does the Busywork.",
   altTagline: "Intelligent Technology. Measurable Growth.",
   description:
@@ -18,7 +19,7 @@ export const site = {
   bookingUrl: process.env.BOOKING_URL ?? "",
   whatsapp: { number: "+1 (786) 527-2223", url: "https://wa.me/17865272223" },
   social: {
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
+    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/company/xenon-digital-solutions",
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/xenondigitalsolutions/",
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/xenondigitalsolutionsofficial/",
   },

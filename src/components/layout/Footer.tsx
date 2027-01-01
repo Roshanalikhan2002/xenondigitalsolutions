@@ -11,7 +11,7 @@ const socialLinks = [
   { href: site.whatsapp.url, label: "WhatsApp", icon: WhatsAppIcon },
   { href: site.social.facebook, label: "Facebook", icon: Facebook },
   { href: site.social.instagram, label: "Instagram", icon: Instagram },
-  { href: site.social.linkedin || "https://www.linkedin.com/", label: "LinkedIn", icon: Linkedin },
+  { href: site.social.linkedin, label: "LinkedIn", icon: Linkedin },
 ].filter((link) => link.href);
 
 export function Footer() {

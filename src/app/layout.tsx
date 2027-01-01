@@ -16,7 +16,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `AI Automation & Custom Software | ${site.name}`,
+    default: `${site.homeTitle} | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

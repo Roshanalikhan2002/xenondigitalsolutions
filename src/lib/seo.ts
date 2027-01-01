@@ -11,7 +11,7 @@ export function pageMeta({
   path: string;
 }): Metadata {
   const url = `${site.url}${path}`;
-  const fullTitle = path === "/" ? `AI Automation & Custom Software | ${site.name}` : `${title} | ${site.name}`;
+  const fullTitle = path === "/" ? `${site.homeTitle} | ${site.name}` : `${title} | ${site.name}`;
   return {
     title: path === "/" ? { absolute: fullTitle } : title,
     description,
